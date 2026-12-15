@@ -736,7 +736,7 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
      label:{en:"Acne & breakouts", kr:"여드름·트러블"},
      plan:{en:"Acne programme · 6 sessions, 3 weeks apart", kr:"여드름 프로그램 · 3주 간격 6회"},
      clinician:"han", price:180000, minutes:50},
-    {id:"pigment", kw:["pigment","pigmentation","melasma","dark spot","freckle","sun spot","tone","기미","잡티","색소","검버섯","톤"],
+    {id:"pigment", kw:["pigment","pigmentation","melasma","dark spot","dark patch","patch","uneven","freckle","sun spot","tone","기미","잡티","색소","검버섯","톤"],
      label:{en:"Pigmentation & tone", kr:"색소·톤"},
      plan:{en:"Laser toning · 5 sessions, 2 weeks apart", kr:"레이저 토닝 · 2주 간격 5회"},
      clinician:"seo", price:120000, minutes:40},
@@ -965,16 +965,16 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
 
   function seedRecalls(){
     return [
-      {id:"r1", name:"Jiyoon Han", initials:"JH",
+      {id:"r1", name:"Yebin Ko", initials:"YK",
        why:{en:"Acne programme · 4 of 6 sessions", kr:"여드름 프로그램 · 6회 중 4회"},
        when:{en:"Last visit 5 weeks ago · session 5 due", kr:"마지막 방문 5주 전 · 5회차 예정"}, sent:false},
-      {id:"r2", name:"Sora Lim", initials:"SL",
+      {id:"r2", name:"Sora Baek", initials:"SB",
        why:{en:"Laser toning · 3 of 5 sessions", kr:"레이저 토닝 · 5회 중 3회"},
        when:{en:"Last visit 3 weeks ago · session 4 due", kr:"마지막 방문 3주 전 · 4회차 예정"}, sent:false},
-      {id:"r3", name:"Daniel Cho", initials:"DC",
+      {id:"r3", name:"Daniel Ro", initials:"DR",
        why:{en:"Skin booster · 4 months since session 2", kr:"스킨부스터 · 2회차 후 4개월"},
        when:{en:"Maintenance window open", kr:"유지 관리 시기 도래"}, sent:false},
-      {id:"r4", name:"Eunbi Jang", initials:"EJ",
+      {id:"r4", name:"Eunbi Nam", initials:"EN",
        why:{en:"No-show in October · not rebooked", kr:"10월 노쇼 · 재예약 없음"},
        when:{en:"Win-back window · 5 weeks quiet", kr:"재방문 유도 시기 · 5주 미방문"}, sent:false}
     ];
@@ -1030,8 +1030,24 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
     var d = new Date();
     return pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
-  function addFeed(tag, en, kr){
-    state.feed.unshift({time:nowHM(), tag:tag, text:{en:en, kr:kr}});
+  var TAG_LABEL = {
+    Booked:{en:"Booked", kr:"예약"}, Reminders:{en:"Reminders", kr:"알림"}, Reminder:{en:"Reminder", kr:"알림"},
+    Intake:{en:"Intake", kr:"접수"}, Waitlist:{en:"Waitlist", kr:"대기"}, Desk:{en:"Desk", kr:"데스크"},
+    Recall:{en:"Recall", kr:"재방문"}, "No-show":{en:"No-show", kr:"노쇼"}, Visit:{en:"Visit", kr:"진료"}
+  };
+  function tagLabel(tag){
+    var t = TAG_LABEL[tag];
+    return t ? L(t.en, t.kr) : tag;
+  }
+  function bilingual(build){
+    var saved = lang;
+    lang = "en"; var en = build();
+    lang = "kr"; var kr = build();
+    lang = saved;
+    return {en:en, kr:kr};
+  }
+  function addFeed(tag, text){
+    state.feed.unshift({time:nowHM(), tag:tag, text:text});
     if(state.feed.length > 16) state.feed.pop();
   }
 
@@ -1362,9 +1378,10 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
     };
     state.appointments.push(appt);
     state.lastBooking = appt;
-    addFeed("Booked",
-      appt.patient.name + " · " + L(svc.name.en, svc.name.kr) + " " + fmtDay(d) + " " + appt.time + " — intake summarised" + (flags.length ? ", " + flags.length + " flag(s) to the doctor" : "") + ".",
-      appt.patient.name + " · " + L(svc.name.en, svc.name.kr) + " " + fmtDay(d) + " " + appt.time + " — 접수 요약 완료" + (flags.length ? ", 의사 확인 " + flags.length + "건" : "") + ".");
+    addFeed("Booked", bilingual(function(){
+      return appt.patient.name + " · " + L(svc.name.en, svc.name.kr) + " " + fmtDay(d) + " " + appt.time + " — " +
+        L("intake summarised", "접수 요약 완료") + (flags.length ? L(", " + flags.length + " flag(s) to the doctor", ", 의사 확인 " + flags.length + "건") : "") + ".";
+    }));
     state.step = 5;
     renderPatient();
     toast(L("Booked — sent to the front desk with the intake summary.", "예약 완료 — 접수 요약과 함께 데스크로 넘어갔습니다."));
@@ -1647,11 +1664,17 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
     b.status = status;
     if(status === "No-show"){
       b.reminders[2].state = "sent";
-      addFeed("No-show", b.patient.name + " did not arrive — card rule applied, waitlist offered the slot.", b.patient.name + " 미방문 — 카드 규칙 적용, 대기자에게 자리 제안.");
+      addFeed("No-show", bilingual(function(){
+        return b.patient.name + L(" did not arrive — card rule applied, waitlist offered the slot.", " 미방문 — 카드 규칙 적용, 대기자에게 자리 제안.");
+      }));
     } else if(status === "Completed"){
-      addFeed("Visit", b.patient.name + " checked in. Aftercare and day-30 review scheduled.", b.patient.name + " 체크인. 애프터케어와 30일 후 후기 요청 예약.");
+      addFeed("Visit", bilingual(function(){
+        return b.patient.name + L(" checked in. Aftercare and day-30 review scheduled.", " 체크인. 애프터케어와 30일 후 후기 요청 예약.");
+      }));
     } else {
-      addFeed("Desk", b.patient.name + " · " + b.ref + " → " + status + ".", b.patient.name + " · " + b.ref + " → " + (status === "Confirmed" ? "확정" : status) + ".");
+      addFeed("Desk", bilingual(function(){
+        return b.patient.name + " · " + b.ref + " → " + L("confirmed", "확정") + ".";
+      }));
     }
     renderDesk();
     renderDrawer();
@@ -1805,7 +1828,9 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
           for(var r=0;r<rb.reminders.length;r++){
             if(rb.reminders[r].state !== "sent"){ rb.reminders[r].state = "sent"; break; }
           }
-          addFeed("Reminder", "Reminder sent to " + rb.patient.name + " for " + rb.time + ".", rb.patient.name + "님께 " + rb.time + " 알림을 보냈습니다.");
+          addFeed("Reminder", bilingual(function(){
+            return L("Reminder sent to ", "알림 발송: ") + rb.patient.name + " · " + rb.time + ".";
+          }));
           renderDesk();
           renderDrawer();
           toast(L("Reminder sent to ","알림 발송: ") + rb.patient.name);
@@ -1818,7 +1843,9 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
         for(var j=0;j<state.recalls.length;j++){
           if(state.recalls[j].id === id2 && !state.recalls[j].sent){
             state.recalls[j].sent = true;
-            addFeed("Recall", "Recall sent to " + state.recalls[j].name + " — rebooking link and a returning-patient offer.", state.recalls[j].name + "님께 재방문 안내 발송 — 재예약 링크와 재방문 혜택.");
+            addFeed("Recall", bilingual(function(){
+              return L("Recall sent to ", "재방문 안내 발송: ") + state.recalls[j].name + L(" — rebooking link and a returning-patient offer.", " — 재예약 링크와 재방문 혜택.");
+            }));
             renderRecalls();
             renderFeed();
             toast(L("Recall sent to ","재방문 안내 발송: ") + state.recalls[j].name);
@@ -1838,7 +1865,9 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
             if(ap.reminders[r2].state !== "sent"){ ap.reminders[r2].state = "sent"; count++; }
           }
         }
-        addFeed("Reminders", "Evening run: " + count + " reminders queued for tomorrow's visits.", "저녁 발송: 내일 예약 " + count + "건 알림 처리.");
+        addFeed("Reminders", bilingual(function(){
+          return L("Evening run: " + count + " reminders queued for tomorrow's visits.", "저녁 발송: 내일 예약 " + count + "건 알림 처리.");
+        }));
         renderDesk();
         toast(L("Reminder run complete — " + count + " sent.", "알림 발송 완료 — " + count + "건."));
         break;

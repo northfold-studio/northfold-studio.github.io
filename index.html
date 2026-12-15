@@ -312,7 +312,7 @@ html[lang="ko"] .feat-list p{font-weight:400}
 .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,26px);margin-top:clamp(28px,3.4vw,40px)}
 .demo-card{display:flex;flex-direction:column;border:1px solid rgba(244,241,233,.16);border-radius:12px;overflow:hidden;background:#1B1B15;transition:border-color .5s var(--ease),transform .6s var(--ease)}
 .demo-card:hover{border-color:rgba(196,121,90,.55);transform:translateY(-3px)}
-.demo-shot{position:relative;aspect-ratio:16/9.4;overflow:hidden;border-bottom:1px solid rgba(244,241,233,.12)}
+.demo-shot{position:relative;aspect-ratio:16/8.6;overflow:hidden;border-bottom:1px solid rgba(244,241,233,.12)}
 .demo-body{padding:clamp(18px,2.2vw,26px);display:flex;flex-direction:column;gap:9px;flex:1}
 .demo-body .mono{color:var(--accent-soft)}
 .demo-body h3{font-family:var(--font-display);font-weight:400;font-size:1.55rem;letter-spacing:-.01em;color:var(--paper);margin:3px 0 0}
@@ -340,6 +340,10 @@ html[lang="ko"] .demo-body p{font-weight:400}
 .shot-li .c{font-family:var(--font-mono);font-size:5.2px;letter-spacing:.06em;padding:1px 4px;border-radius:2px;background:#E6EDE2;color:#2F4A36;text-transform:uppercase;white-space:nowrap}
 .shot-li .c.pend{background:#F4E9D2;color:#7A5410}
 .shot-li .p{font-family:var(--font-mono);font-size:6.4px;color:#4E4B42}
+.shot-toolbar{display:flex;align-items:center;gap:4px}
+.shot-search{flex:1;font-family:var(--font-mono);font-size:6.2px;color:#B0AA9A;border:1px solid #E3DED0;border-radius:3px;background:#fff;padding:4px 6px}
+.shot-chip{font-family:var(--font-mono);font-size:5.4px;letter-spacing:.06em;text-transform:uppercase;color:#7C7767;border:1px solid #E3DED0;border-radius:20px;padding:3px 5px;background:#fff;white-space:nowrap}
+.shot-chip.on{background:#14140F;border-color:#14140F;color:#F4F1E9}
 .shot-bars{display:flex;align-items:flex-end;gap:4px;height:32px;margin-top:auto}
 .shot-bars i{flex:1;background:#DCD6C6;border-radius:2px 2px 0 0}
 .shot-bars i.on{background:#14140F}
@@ -350,7 +354,7 @@ html[lang="ko"] .demo-body p{font-weight:400}
 .shot-slots i{font-style:normal;font-family:var(--font-mono);font-size:6.2px;text-align:center;border:1px solid #E3DED0;border-radius:3px;padding:5px 0;color:#4E4B42;background:#fff}
 .shot-slots i.on{background:#9C4A2B;border-color:#9C4A2B;color:#fff}
 .shot-slots i.off{color:#BDB8A8;border-style:dashed;text-decoration:line-through}
-.shot-ai{margin-top:auto;background:#F6F3EA;border:1px solid #E3DED0;border-radius:5px;padding:7px 8px}
+.shot-ai{margin-top:6px;background:#F6F3EA;border:1px solid #E3DED0;border-radius:5px;padding:7px 8px}
 .shot-ai .lbl{font-family:var(--font-mono);font-size:5.8px;letter-spacing:.1em;text-transform:uppercase;color:#9C4A2B;display:block;margin-bottom:5px}
 .shot-ai .line{height:3px;border-radius:2px;background:#DCD6C6;margin-bottom:4px}
 .shot-ai .line.w80{width:80%}
@@ -371,11 +375,11 @@ html[lang="ko"] .demo-body p{font-weight:400}
 .shot-clin .av{width:18px;height:18px;border-radius:50%;background:#14140F;color:#F4F1E9;font-family:var(--font-mono);font-size:5.6px;display:grid;place-items:center;flex:none}
 .shot-clin b{display:block;font-size:7px;color:#14140F;font-weight:500}
 .shot-clin em{display:block;font-style:normal;font-size:5.8px;color:#7C7767}
-.shot-rungs{display:flex;justify-content:space-between;gap:3px;margin-top:auto;padding-top:2px}
+.shot-rungs{display:flex;justify-content:space-between;gap:3px;margin-top:auto;padding-top:8px}
 .shot-rungs span{font-family:var(--font-mono);font-size:5.2px;color:#7C7767;text-align:center;flex:1;position:relative;padding-top:6px}
 .shot-rungs span::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#14140F}
 .shot-rungs span+span::after{content:"";position:absolute;top:1.5px;right:50%;width:100%;height:1px;background:#DCD6C6;z-index:-1}
-.shot-ms{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.shot-ms{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
 .shot-ms li{display:flex;justify-content:space-between;gap:8px;font-size:6.6px;color:#4E4B42;border-top:1px dashed #E3DED0;padding-top:3px}
 .shot-ms li em{font-style:normal;font-family:var(--font-mono);font-size:5.8px;color:#7C7767}
 @media (max-width:820px){ .demo-grid{grid-template-columns:1fr} }
@@ -681,10 +685,12 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
                   <div class="shot-kpi accent"><span>Booked · 7 days</span><b>$2,840</b></div>
                   <div class="shot-kpi"><span>New clients</span><b>6</b></div>
                 </div>
+                <div class="shot-toolbar"><span class="shot-search">Search name, service, ref…</span><span class="shot-chip on">All</span><span class="shot-chip">Confirmed</span><span class="shot-chip">Pending</span></div>
                 <div class="shot-list">
                   <div class="shot-li"><span class="t">07:00</span><span class="n">Lena Ortiz · Reformer</span><span class="c">Confirmed</span><span class="p">$45</span></div>
                   <div class="shot-li"><span class="t">08:00</span><span class="n">Marcus Reed · Duet</span><span class="c pend">Pending</span><span class="p">$70</span></div>
                   <div class="shot-li"><span class="t">10:00</span><span class="n">Priya Shah · Private</span><span class="c">Confirmed</span><span class="p">$120</span></div>
+                  <div class="shot-li"><span class="t">11:00</span><span class="n">Hana Cho · Recovery</span><span class="c">Confirmed</span><span class="p">$60</span></div>
                 </div>
                 <div class="shot-bars"><i style="height:34%"></i><i style="height:58%"></i><i class="on" style="height:82%"></i><i style="height:46%"></i><i style="height:64%"></i><i style="height:38%"></i><i style="height:52%"></i></div>
               </div>

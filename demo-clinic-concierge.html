@@ -1540,7 +1540,7 @@ html[lang="ko"] .drawer-head h3{font-family:"Pretendard",sans-serif;font-weight:
     var html = "";
     for(var i=0;i<state.feed.length && i<6;i++){
       var f = state.feed[i];
-      html += '<li><span class="ft">' + f.time + '</span><span><span class="tag">' + esc(f.tag) + '</span><p>' + esc(L(f.text.en, f.text.kr)) + '</p></span></li>';
+      html += '<li><span class="ft">' + f.time + '</span><span><span class="tag">' + esc(tagLabel(f.tag)) + '</span><p>' + esc(L(f.text.en, f.text.kr)) + '</p></span></li>';
     }
     document.getElementById("feed").innerHTML = html;
   }

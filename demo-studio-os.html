@@ -1,0 +1,1690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio OS — Live Demo · Northfold Studio</title>
+<meta name="description" content="A live, fully interactive demo of Studio OS: booking, client onboarding and an operator dashboard with an AI front desk. Built by Northfold Studio." />
+<meta name="theme-color" content="#F4F1E9" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314140F'/%3E%3Cpath d='M16 6l7 10-7 10-7-10z' fill='%23F4F1E9'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F4F1E9;
+  --paper-3:#E4DFD1;
+  --bg:#EFECE3;
+  --card:#FBFAF6;
+  --card-2:#F6F3EA;
+  --ink:#14140F;
+  --ink-2:#2A2A22;
+  --body:#4E4B42;
+  --muted:#7C7767;
+  --line:#DCD6C6;
+  --line-strong:#C3BBA7;
+  --accent:#9C4A2B;
+  --accent-soft:#C4795A;
+  --green:#2F4A36;
+  --green-bg:#E6EDE2;
+  --amber:#7A5410;
+  --amber-bg:#F4E9D2;
+  --red:#8A3020;
+  --red-bg:#F3DFD9;
+  --font-display:"Instrument Serif","Times New Roman",serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --r:12px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; overflow-x:clip}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-sans); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+[hidden]{display:none !important}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:var(--ink);color:var(--paper)}
+
+.mono{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--font-display);font-weight:400;letter-spacing:-.015em}
+
+/* app bar ---------------------------------------------------- */
+.app-bar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,241,233,.9);backdrop-filter:blur(16px) saturate(120%);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  border-bottom:1px solid var(--line);
+}
+.app-bar-in{max-width:1320px;margin:0 auto;padding:0 clamp(14px,3.4vw,36px);height:62px;display:flex;align-items:center;gap:18px}
+.app-brand{display:flex;align-items:center;gap:9px;flex:none}
+.app-brand svg{width:22px;height:22px}
+.app-brand span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+.app-brand .sep{color:var(--line-strong);letter-spacing:0;margin:0 2px}
+.app-brand .sub{color:var(--muted);letter-spacing:.14em}
+.bar-spacer{flex:1}
+
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:4px;padding:2px;background:rgba(255,255,255,.55);flex:none}
+.seg button{
+  border:0;background:transparent;padding:7px 13px;border-radius:2px;
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  transition:background .25s ease,color .25s ease;white-space:nowrap;
+}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
+
+.bar-note{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.reset{
+  border:1px solid var(--line-strong);background:transparent;border-radius:3px;padding:7px 11px;
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--body);
+  transition:background .25s,color .25s,border-color .25s;white-space:nowrap;
+}
+.reset:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* shell ------------------------------------------------------ */
+.app-main{max-width:1320px;margin:0 auto;padding:clamp(18px,3vw,34px) clamp(14px,3.4vw,36px) 80px}
+
+/* client ----------------------------------------------------- */
+.client-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+.studio-card{
+  position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 24px;display:flex;flex-direction:column;gap:0;overflow:hidden;
+}
+.studio-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:var(--r);
+  background:radial-gradient(circle at 100% 0%,rgba(156,74,43,.07),transparent 60%);
+}
+.studio-mark{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.26em;margin-bottom:18px}
+.studio-card h1{font-family:var(--font-display);font-weight:400;font-size:2.35rem;line-height:1.02;letter-spacing:-.02em;margin:0}
+.studio-card .studio-sub{color:var(--body);font-size:.88rem;line-height:1.65;margin-top:12px;max-width:26em}
+.facts{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts span{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts b{font-weight:500;font-size:.82rem}
+.studio-note{
+  margin-top:20px;padding:14px 16px;background:var(--card-2);border-left:2px solid var(--accent);
+  font-size:.79rem;line-height:1.6;color:var(--body);
+}
+.back-link{
+  margin-top:20px;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  transition:color .25s;
+}
+.back-link:hover{color:var(--accent)}
+
+/* booking card ----------------------------------------------- */
+.booking{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.booking-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px 26px 20px}
+.booking-head h2{font-family:var(--font-display);font-weight:400;font-size:1.85rem;line-height:1.05;letter-spacing:-.015em;margin:4px 0 0}
+.booking-head .step-count{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:4px}
+
+.stepper{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0 26px;border-bottom:1px solid var(--line);gap:0}
+.stepper li{
+  position:relative;padding:12px 6px 13px;font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);border-top:1px solid var(--line);display:flex;align-items:center;gap:7px;
+}
+.stepper li::before{content:"";position:absolute;top:-1px;left:0;width:0;height:1px;background:var(--accent);transition:width .5s var(--ease)}
+.stepper li.is-done::before{width:100%;background:var(--ink);opacity:.28}
+.stepper li.is-current::before{width:100%;background:var(--accent)}
+.stepper li.is-done{color:var(--body)}
+.stepper li.is-current{color:var(--ink)}
+.stepper li b{font-weight:500;font-size:8.5px;color:var(--accent)}
+.stepper li.is-done b{color:var(--body)}
+
+.step-body{padding:26px}
+.pane-lead{font-size:.95rem;color:var(--body);margin:0 0 20px;max-width:44em}
+.pane-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pane-note{font-size:.76rem;color:var(--muted);line-height:1.5}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border:1px solid var(--ink);border-radius:3px;background:transparent;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  transition:background .25s,color .25s,border-color .25s,transform .25s,opacity .25s;white-space:nowrap;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+.btn-ghost{border-color:var(--line-strong);color:var(--body)}
+.btn-ghost:hover:not(:disabled){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-sm{padding:8px 14px;font-size:9px}
+
+/* choice cards ----------------------------------------------- */
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{
+  position:relative;text-align:left;background:var(--card-2);border:1px solid var(--line);border-radius:8px;
+  padding:16px 16px 15px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"name price" "meta price" "desc desc";
+  gap:2px 10px;transition:border-color .25s,background .25s,transform .25s;align-items:start;
+}
+.choice:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.choice .name{grid-area:name;font-weight:500;font-size:.95rem;letter-spacing:-.01em}
+.choice .meta{grid-area:meta;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.choice .desc{grid-area:desc;font-size:.79rem;line-height:1.55;color:var(--body);margin-top:9px}
+.choice .price{grid-area:price;font-family:var(--font-display);font-size:1.25rem}
+.choice.is-selected{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ink) inset}
+.chk{
+  position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:50%;border:1px solid var(--line-strong);
+  display:grid;place-items:center;transition:background .2s,border-color .2s;
+}
+.choice.is-selected .chk{background:var(--ink);border-color:var(--ink)}
+.choice.is-selected .chk::after{content:"";width:6px;height:3px;border-left:1.5px solid var(--paper);border-bottom:1.5px solid var(--paper);transform:rotate(-45deg) translateY(-1px)}
+.choice.is-selected .price{color:var(--accent)}
+
+.coach-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coach{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card-2);border:1px solid var(--line);border-radius:8px;padding:13px 14px;transition:border-color .25s,background .25s}
+.coach:hover{border-color:var(--line-strong)}
+.coach.is-selected{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ink) inset}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--paper-3);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:var(--ink);flex:none;border:1px solid var(--line)}
+.coach.is-selected .avatar{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.coach .c-name{display:block;font-weight:500;font-size:.88rem}
+.coach .c-spec{display:block;font-size:.74rem;color:var(--muted);margin-top:1px}
+.coach .c-avail{display:block;font-family:var(--font-mono);font-size:8.6px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-top:4px}
+
+/* dates + slots ---------------------------------------------- */
+.date-strip{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.date-strip::-webkit-scrollbar{height:4px}
+.date-strip::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:2px}
+.day{
+  flex:none;width:70px;background:var(--card-2);border:1px solid var(--line);border-radius:7px;padding:10px 4px 9px;
+  display:flex;flex-direction:column;align-items:center;gap:1px;transition:border-color .2s,background .2s,color .2s;
+}
+.day:hover{border-color:var(--line-strong)}
+.day .dow{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.day .num{font-family:var(--font-display);font-size:1.25rem;line-height:1.1}
+.day .dot{width:4px;height:4px;border-radius:50%;background:var(--green);margin-top:3px}
+.day .dot.none{background:var(--line-strong)}
+.day.is-selected{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.day.is-selected .dow{color:rgba(244,241,233,.6)}
+.day.is-selected .dot{background:var(--accent-soft)}
+.day:disabled{opacity:.45;cursor:not-allowed}
+
+.slot-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:20px 0 10px}
+.slot-head .lbl{font-size:.85rem;font-weight:500}
+.slot-head .tz{font-family:var(--font-mono);font-size:8.6px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
+.slot{
+  border:1px solid var(--line);background:var(--card-2);border-radius:6px;padding:9px 4px 8px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:1px;transition:border-color .2s,background .2s,color .2s;
+}
+.slot:hover:not(:disabled){border-color:var(--ink)}
+.slot .t{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em}
+.slot .who{font-size:8.6px;color:var(--muted);letter-spacing:.02em}
+.slot:disabled{opacity:.4;cursor:not-allowed;background:transparent;border-style:dashed}
+.slot.is-selected{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.slot.is-selected .who{color:rgba(244,241,233,.65)}
+.slot-note{margin-top:14px;font-size:.78rem;color:var(--muted)}
+.empty{padding:26px 16px;text-align:center;border:1px dashed var(--line-strong);border-radius:8px;color:var(--muted);font-size:.85rem}
+
+/* details form ----------------------------------------------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.full{grid-column:1/-1}
+.f label{font-family:var(--font-mono);font-size:8.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.f input,.f select,.f textarea{
+  border:1px solid var(--line);background:#fff;border-radius:5px;padding:10px 12px;font-size:.88rem;
+  transition:border-color .2s,box-shadow .2s;width:100%;
+}
+.f textarea{resize:vertical;min-height:74px;line-height:1.55}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,15,.06)}
+.f input.invalid,.f textarea.invalid{border-color:var(--accent);background:#FFF8F5}
+.f .err{font-size:.72rem;color:var(--accent);min-height:0}
+.radio-row{display:flex;gap:7px;flex-wrap:wrap}
+.radio-row label{
+  font-family:var(--font-sans);font-size:.8rem;letter-spacing:0;text-transform:none;color:var(--body);
+  border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;background:#fff;transition:all .2s;
+}
+.radio-row input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.radio-row input:focus-visible + span{outline:2px solid var(--accent); outline-offset:3px}
+.radio-row input:checked + span{color:var(--paper)}
+.radio-row label:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.goals{display:flex;gap:6px;flex-wrap:wrap}
+.goal{
+  border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font-size:.79rem;color:var(--body);
+  transition:all .2s;
+}
+.goal:hover{border-color:var(--line-strong)}
+.goal[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* summary ---------------------------------------------------- */
+.summary{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.sum-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.86rem}
+.sum-row:last-child{border-bottom:0}
+.sum-row .k{font-family:var(--font-mono);font-size:8.8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sum-row .v{text-align:right;font-weight:500}
+.sum-row.total{background:var(--card-2);font-size:.95rem}
+.sum-row.total .v{font-family:var(--font-display);font-size:1.3rem;font-weight:400}
+.sum-row.discount .v{color:var(--green)}
+.sum-note{font-size:.76rem;color:var(--muted);margin-top:12px;line-height:1.6}
+.confirm-block{margin-top:20px;padding:16px;border:1px dashed var(--line-strong);border-radius:8px;background:var(--card-2);display:flex;gap:12px;align-items:flex-start}
+.confirm-block svg{flex:none;width:18px;height:18px;color:var(--green);margin-top:2px}
+.confirm-block p{font-size:.8rem;color:var(--body);line-height:1.55}
+
+/* success ---------------------------------------------------- */
+.success{text-align:center;padding:14px 4px 4px}
+.tick{width:52px;height:52px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;margin:0 auto 18px}
+.tick svg{width:22px;height:22px}
+.success h3{font-family:var(--font-display);font-weight:400;font-size:1.9rem;margin:0 0 6px;letter-spacing:-.015em}
+.success .ref{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--accent);margin-bottom:22px}
+.success .summary{text-align:left;max-width:460px;margin:0 auto}
+.success-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+/* admin ------------------------------------------------------ */
+.admin-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.admin-head h1{font-family:var(--font-display);font-weight:400;font-size:2.1rem;line-height:1;letter-spacing:-.02em;margin:6px 0 0}
+.admin-head .sub{font-size:.85rem;color:var(--body);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 16px;display:flex;flex-direction:column;gap:6px;min-height:104px}
+.kpi .kl{font-family:var(--font-mono);font-size:8.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kpi .kv{font-family:var(--font-display);font-size:1.9rem;line-height:1;margin-top:auto}
+.kpi .kv small{font-family:var(--font-sans);font-size:.7rem;color:var(--muted);letter-spacing:0;margin-left:4px}
+.kpi .kd{font-size:.72rem;color:var(--muted)}
+.kpi .meter{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:2px}
+.kpi .meter i{display:block;height:100%;background:var(--ink);transition:width .8s var(--ease)}
+.kpi.accent .kv{color:var(--accent)}
+
+.admin-grid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:15px 18px 12px;border-bottom:1px solid var(--line)}
+.panel-head h3{font-family:var(--font-display);font-weight:400;font-size:1.28rem;margin:3px 0 0;letter-spacing:-.01em;line-height:1.15}
+.panel-head .mono{font-size:8.8px}
+
+.date-chips{display:flex;gap:4px;padding:10px 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.date-chips::-webkit-scrollbar{display:none}
+.dchip{
+  flex:none;border:1px solid transparent;background:transparent;border-radius:5px;padding:6px 9px;text-align:center;
+  font-family:var(--font-mono);font-size:8.8px;letter-spacing:.06em;color:var(--muted);transition:all .2s;line-height:1.35;
+}
+.dchip b{display:block;font-size:10.5px;color:var(--body);font-weight:500}
+.dchip:hover{background:var(--card-2)}
+.dchip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.dchip[aria-pressed="true"] b{color:var(--paper)}
+
+.toolbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.search{flex:1;min-width:130px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:5px;padding:6px 10px;background:#fff}
+.search svg{width:12px;height:12px;color:var(--muted);flex:none}
+.search input{border:0;outline:none;background:transparent;font-size:.8rem;width:100%;padding:1px 0}
+.filters{display:flex;gap:4px;flex-wrap:wrap}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 10px;font-family:var(--font-mono);font-size:8.4px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);transition:all .2s}
+.fchip:hover{border-color:var(--line-strong);color:var(--ink)}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.rows{max-height:520px;overflow-y:auto}
+.row{
+  width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:12px;align-items:center;
+  padding:11px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;transition:background .18s;
+}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--card-2)}
+.row.new{box-shadow:inset 3px 0 0 var(--accent);background:#FFFCF7}
+.row .rt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;color:var(--body)}
+.row .rm b{display:block;font-size:.86rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rm em{display:block;font-style:normal;font-size:.74rem;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rp{font-family:var(--font-mono);font-size:10.5px;color:var(--body);text-align:right}
+.chip{font-family:var(--font-mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.chip-Confirmed{background:var(--green-bg);color:var(--green)}
+.chip-Pending{background:var(--amber-bg);color:var(--amber)}
+.chip-Completed{background:#EDEAE1;color:var(--muted)}
+.chip-Cancelled{background:var(--red-bg);color:var(--red)}
+.chip-Noshow{background:var(--red-bg);color:var(--red)}
+.empty-rows{padding:34px 16px;text-align:center;color:var(--muted);font-size:.84rem}
+
+.stack{display:flex;flex-direction:column;gap:14px}
+.chart{padding:14px 18px 16px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:104px;margin-top:12px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bar .bfill{width:100%;background:var(--line);border-radius:2px 2px 0 0;min-height:2px;transition:height .7s var(--ease),background .3s;position:relative}
+.bar:hover .bfill{background:var(--accent)}
+.bar.today .bfill{background:var(--ink)}
+.bar .bl{font-family:var(--font-mono);font-size:7.6px;letter-spacing:.06em;color:var(--muted)}
+.chart-foot{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.chart-foot b{font-family:var(--font-display);font-size:1.35rem;font-weight:400}
+.chart-foot span{font-size:.72rem;color:var(--muted)}
+
+.ai-body{padding:14px 18px 16px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 12px}
+.switch-row .lab{font-size:.82rem}
+.switch-row .lab small{display:block;font-size:.72rem;color:var(--muted);margin-top:2px}
+.switch{position:relative;display:inline-flex;width:38px;height:21px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch span{position:absolute;inset:0;background:var(--line-strong);border-radius:20px;transition:background .25s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.switch input:checked + span{background:var(--green)}
+.switch input:checked + span::after{transform:translateX(17px)}
+
+.tone-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:11px 0}
+.tone-row span{font-family:var(--font-mono);font-size:8.8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tone-row select{border:1px solid var(--line);border-radius:4px;background:#fff;font-size:.78rem;padding:5px 8px}
+.reply-preview{border:1px solid var(--line);border-radius:7px;background:var(--card-2);padding:12px 13px;font-size:.78rem;line-height:1.6;color:var(--body);position:relative;margin-bottom:11px}
+.reply-preview::before{content:"DRAFT REPLY";position:absolute;top:-7px;left:10px;background:var(--card-2);padding:0 5px;font-family:var(--font-mono);font-size:7.4px;letter-spacing:.12em;color:var(--muted)}
+.feed{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:0;max-height:230px;overflow-y:auto}
+.feed li{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.feed .ft{font-family:var(--font-mono);font-size:8.4px;color:var(--muted);padding-top:2px;letter-spacing:.04em}
+.feed .tag{font-family:var(--font-mono);font-size:7.4px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px}
+.feed p{font-size:.75rem;line-height:1.5;color:var(--body);margin:0}
+.feed li:nth-child(1) p{color:var(--ink)}
+
+/* drawer ----------------------------------------------------- */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(20,20,15,.34);opacity:0;pointer-events:none;transition:opacity .4s;z-index:70}
+body.drawer-open{overflow:hidden}
+body.drawer-open .drawer-backdrop{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--paper);z-index:71;
+  transform:translateX(101%);transition:transform .5s var(--ease), visibility .5s;
+  visibility:hidden;
+  display:flex;flex-direction:column;box-shadow:-30px 0 70px -40px rgba(20,20,15,.5);
+}
+body.drawer-open .drawer{transform:none;visibility:visible}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head .mono{font-size:8.6px}
+.drawer-head h3{font-family:var(--font-display);font-weight:400;font-size:1.45rem;margin:3px 0 0;letter-spacing:-.01em}
+.x{border:1px solid var(--line-strong);background:transparent;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background .2s}
+.x:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.drawer-body{padding:20px;overflow-y:auto;flex:1}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+.dl .k{font-family:var(--font-mono);font-size:8.6px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dl .v{text-align:right;font-weight:500;max-width:65%}
+.drawer-sec{margin-top:22px}
+.drawer-sec h4{font-family:var(--font-mono);font-size:8.6px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:400}
+.timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--line);padding-left:14px;display:flex;flex-direction:column;gap:12px}
+.timeline li{position:relative;font-size:.78rem;color:var(--body)}
+.timeline li::before{content:"";position:absolute;left:-18px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--line-strong);border:2px solid var(--paper)}
+.timeline li:first-child::before{background:var(--accent)}
+.timeline b{display:block;font-size:.78rem;color:var(--ink);font-weight:500}
+.drawer-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.note-box{margin-top:14px;padding:11px 13px;background:var(--card-2);border:1px solid var(--line);border-radius:6px;font-size:.78rem;color:var(--body);line-height:1.55}
+
+/* toast ------------------------------------------------------ */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);z-index:90;
+  background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:5px;
+  font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s var(--ease);
+  max-width:calc(100vw - 32px);text-align:center;box-shadow:0 18px 40px -20px rgba(0,0,0,.6);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* footer strip ----------------------------------------------- */
+.demo-foot{
+  max-width:1320px;margin:0 auto;padding:0 clamp(14px,3.4vw,36px) 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:.74rem;color:var(--muted);
+}
+.demo-foot a{border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.demo-foot a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* responsive ------------------------------------------------- */
+@media (max-width:1080px){
+  .client-grid{grid-template-columns:1fr}
+  .studio-card{position:static;padding:22px}
+  .studio-card h1{font-size:2rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .facts li:nth-last-child(1){border-bottom:0}
+  .admin-grid{grid-template-columns:1fr}
+  .rows{max-height:none}
+}
+@media (max-width:820px){
+  .bar-note{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .app-brand .sub{display:none}
+  .app-brand .sep{display:none}
+}@media (max-width:640px){
+  .app-bar-in{height:56px;gap:10px;padding:0 14px}
+  .app-brand span{font-size:9.5px;letter-spacing:.14em}
+  .app-brand .sep{display:none}
+  .admin-head{gap:8px;margin-bottom:16px}
+  .admin-head .mono{padding-bottom:0}
+  .seg button{padding:6px 9px;font-size:8.6px}
+  .reset{padding:6px 8px;font-size:8.6px}
+  .booking-head{padding:18px 18px 14px;flex-direction:column;align-items:flex-start;gap:6px}
+  .booking-head h2{font-size:1.55rem}
+  .stepper{padding:0 18px}
+  .stepper li{font-size:7.6px;letter-spacing:.04em;gap:4px;padding:10px 2px}
+  .stepper li b{display:none}
+  .step-body{padding:18px}
+  .choice-grid,.coach-grid,.form-grid{grid-template-columns:1fr}
+  .booking-head .step-count{padding:0}
+  .row{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:10px 14px}
+  .row .rp{display:none}
+  .kpi{padding:12px;min-height:92px}
+  .kpi .kv{font-size:1.55rem}
+  .panel-head{padding:13px 14px 10px}
+  .date-chips{padding:8px 12px}
+  .toolbar{padding:9px 12px}
+  .chart,.ai-body{padding:12px 14px 14px}
+  .drawer{width:100%}
+  .demo-foot{padding-bottom:28px}
+  .success-actions .btn{width:100%}
+}
+@media (max-width:400px){
+  .facts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="app-bar">
+  <div class="app-bar-in">
+    <a class="app-brand" href="index.html" aria-label="Northfold Studio — home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#14140F"/><path d="M16 6l7 10-7 10-7-10z" fill="#F4F1E9"/><path d="M16 11.6l3.1 4.4-3.1 4.4-3.1-4.4z" fill="#9C4A2B"/></svg>
+      <span>Northfold<span class="sep">/</span><span class="sub">Studio OS</span></span>
+    </a>
+    <span class="bar-spacer"></span>
+    <div class="seg" role="group" aria-label="Switch view">
+      <button type="button" data-act="view" data-view="client" aria-pressed="true">Client</button>
+      <button type="button" data-act="view" data-view="admin" aria-pressed="false">Operator</button>
+    </div>
+    <span class="bar-note">Interactive demo · resets on reload</span>
+    <button class="reset" type="button" data-act="reset">Reset</button>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- ============================ CLIENT ============================ -->
+  <section id="client-view">
+    <div class="client-grid">
+      <aside class="studio-card">
+        <p class="studio-mark">MORROW</p>
+        <h1>Move well,<br>on purpose.</h1>
+        <p class="studio-sub">Small-group reformer and one-to-one recovery in Williamsburg. Six reformers, four instructors, no mirrors.</p>
+        <ul class="facts">
+          <li><span>Open today</span><b>07:00 — 20:00</b></li>
+          <li><span>Format</span><b>55 min · max 6</b></li>
+          <li><span>First visit</span><b>20% off</b></li>
+          <li><span>Location</span><b>118 Wythe Ave, BK</b></li>
+        </ul>
+        <p class="studio-note">Every booking made here lands in the studio dashboard instantly — switch to <b>Operator</b> after you book to watch it arrive.</p>
+        <a class="back-link" href="index.html">← Northfold Studio</a>
+      </aside>
+
+      <section class="booking" id="booking-card" aria-label="Booking">
+        <div class="booking-head">
+          <div>
+            <p class="mono">Studio OS · demo</p>
+            <h2>Book a session</h2>
+          </div>
+          <span class="step-count" id="step-count">Step 1 of 5</span>
+        </div>
+        <ol class="stepper" id="stepper"></ol>
+        <div class="step-body" id="step-body"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================ ADMIN ============================= -->
+  <section id="admin-view" hidden>
+    <div class="admin-head">
+      <div>
+        <p class="mono">Operator · Morrow Studio</p>
+        <h1>Today, at a glance.</h1>
+        <p class="sub">Live demo data. Anything you book on the client side shows up here.</p>
+      </div>
+      <p class="mono" id="admin-stamp" style="padding-bottom:6px"></p>
+    </div>
+
+    <div class="kpis" id="kpi-row"></div>
+
+    <div class="admin-grid">
+      <section class="panel" aria-label="Schedule">
+        <div class="panel-head">
+          <div>
+            <p class="mono">Schedule</p>
+            <h3 id="schedule-title">Sessions</h3>
+          </div>
+          <span class="mono" id="schedule-count"></span>
+        </div>
+        <div class="date-chips" id="admin-dates"></div>
+        <div class="toolbar">
+          <label class="search" aria-label="Search bookings">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+            <input type="search" id="admin-search" placeholder="Search name, service, ref…" autocomplete="off">
+          </label>
+          <div class="filters" id="admin-filters"></div>
+        </div>
+        <div class="rows" id="schedule-list"></div>
+      </section>
+
+      <div class="stack">
+        <section class="panel" aria-label="Revenue">
+          <div class="panel-head">
+            <div>
+              <p class="mono">Revenue</p>
+              <h3>Next seven days</h3>
+            </div>
+          </div>
+          <div class="chart">
+            <div class="bars" id="rev-bars"></div>
+            <div class="chart-foot"><span>Booked value, by session date</span><b id="rev-sum">$0</b></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="AI front desk">
+          <div class="panel-head">
+            <div>
+              <p class="mono">AI front desk</p>
+              <h3>Answers before you pick up</h3>
+            </div>
+          </div>
+          <div class="ai-body">
+            <div class="switch-row">
+              <div class="lab">Auto-reply to enquiries
+                <small id="auto-state">On — replies in about two minutes</small>
+              </div>
+              <label class="switch"><input type="checkbox" id="auto-toggle" checked aria-label="Toggle auto reply"><span></span></label>
+            </div>
+            <div class="tone-row">
+              <span>Reply tone</span>
+              <select id="tone" aria-label="Reply tone">
+                <option value="warm">Warm</option>
+                <option value="concise">Concise</option>
+                <option value="formal">Formal</option>
+              </select>
+            </div>
+            <div class="reply-preview" id="reply-preview"></div>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="simulate" style="width:100%">Simulate an enquiry</button>
+            <ul class="feed" id="feed"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="demo-foot">
+  <span>Morrow Studio is a fictional studio, built to demonstrate Studio OS by Northfold Studio.</span>
+  <a href="index.html">Northfold Studio →</a>
+</div>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Booking detail" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <p class="mono" id="drawer-ref">Booking</p>
+      <h3 id="drawer-name">Booking detail</h3>
+    </div>
+    <button class="x" type="button" data-act="close-drawer" aria-label="Close">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l10 10M11 1L1 11"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px">This demo needs JavaScript to run the booking flow.</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     Data
+  ========================================================= */
+  var SERVICES = [
+    {id:"reformer", name:"Reformer Foundations", minutes:55, price:45, meta:"Small group · 55 min", desc:"Clean, repeatable form on the reformer. Capped at six."},
+    {id:"duet",     name:"Duet Reformer",       minutes:50, price:70, meta:"Two people · 50 min", desc:"You and one other client. Faster progress, eyes on you."},
+    {id:"private",  name:"Private Session",     minutes:60, price:120, meta:"One-to-one · 60 min", desc:"Programming for rehab, sport or one specific goal."},
+    {id:"recovery", name:"Recovery & Stretch",  minutes:45, price:60, meta:"Assisted · 45 min", desc:"Stretching and breathwork. The day after leg day."}
+  ];
+
+  var INSTRUCTORS = [
+    {id:"any",   name:"No preference", spec:"First available instructor", initials:"—"},
+    {id:"june",  name:"June Park",     spec:"Foundations · pre/postnatal", initials:"JP"},
+    {id:"alex",  name:"Alex Rivera",   spec:"Strength · athletic rehab",  initials:"AR"},
+    {id:"sasha", name:"Sasha Kim",     spec:"Private · recovery",         initials:"SK"}
+  ];
+
+  var HOURS = {
+    june:  {1:{f:7,t:13}, 3:{f:7,t:13}, 5:{f:7,t:13}, 6:{f:9,t:12}},
+    alex:  {2:{f:6,t:12}, 4:{f:6,t:12}, 6:{f:8,t:11}},
+    sasha: {1:{f:16,t:20}, 2:{f:16,t:20}, 3:{f:16,t:20}, 4:{f:16,t:20}, 0:{f:10,t:14}}
+  };
+
+  var NAMES = ["Lena Ortiz","Marcus Reed","Priya Shah","Tom Bennett","Hana Cho","Julien Faure","Sofia Marino","Devon Clarke","Mina Park","Owen Hart","Aisha Bello","Lucas Meyer","Grace Tan","Noah Kim","Clara Ruiz","Ethan Cole","Yuki Sato","Nia Brooks","Adam Fischer","Mei Chen","Ravi Menon","Zoe Laurent","Ben Novak","Iris Jung"];
+
+  var DAYS = 14;
+  var pad = function(n){ return String(n).padStart(2,"0"); };
+  var money = function(n){ return "$" + n; };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  };
+
+  var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+  function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function dayKey(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function parseKey(k){ var p = k.split("-"); return new Date(Number(p[0]), Number(p[1])-1, Number(p[2])); }
+  function fmtTime(h){ return pad(h) + ":00"; }
+  function fmtDay(d){
+    return d.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+  }
+  function fmtDayLong(d){
+    return d.toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"});
+  }
+
+  var DATE_LIST = (function(){
+    var out = [];
+    for(var i=0;i<DAYS;i++) out.push(addDays(TODAY, i));
+    return out;
+  })();
+
+  /* deterministic pseudo-random, so the demo is stable between reloads */
+  function hash(str){
+    var h = 2166136261;
+    for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0) / 4294967295;
+  }
+
+  var serviceById = function(id){
+    for(var i=0;i<SERVICES.length;i++) if(SERVICES[i].id === id) return SERVICES[i];
+    return null;
+  };
+  var coachById = function(id){
+    for(var i=0;i<INSTRUCTORS.length;i++) if(INSTRUCTORS[i].id === id) return INSTRUCTORS[i];
+    return null;
+  };
+
+  /* =========================================================
+     State
+  ========================================================= */
+  var state = {
+    view:"client",
+    step:1,
+    serviceId:null,
+    instructorId:"any",
+    dateIndex:0,
+    slot:null,               /* {hour, instructorId} */
+    details:{firstName:"", lastName:"", email:"", phone:"", experience:"first", goals:[], notes:""},
+    bookings:[],
+    feed:[],
+    adminDate:dayKey(TODAY),
+    query:"",
+    filter:"all",
+    selected:null,
+    autoReply:true,
+    tone:"warm",
+    lastBooking:null,
+    seq:0
+  };
+
+  /* =========================================================
+     Seed data
+  ========================================================= */
+  var NOWH = new Date().getHours();
+
+  function seedBookings(){
+    var out = [];
+    var ref = 1040;
+    var goalsPool = ["Posture","Strength","Recovery","Prenatal","Mobility"];
+    var emailOf = function(name){
+      return name.toLowerCase().replace(/[^a-z ]/g,"").trim().replace(/\s+/g,".") + "@example.com";
+    };
+
+    for(var i=0;i<10;i++){
+      var date = addDays(TODAY, i);
+      var dow = date.getDay();
+      var insts = [];
+      Object.keys(HOURS).forEach(function(id){ if(HOURS[id][dow]) insts.push(id); });
+      if(!insts.length) continue;
+
+      var count = 4 + Math.floor(hash("count" + i) * 5); /* 4..8 */
+      var used = {};
+
+      for(var j=0;j<count;j++){
+        var inst = insts[Math.min(insts.length - 1, Math.floor(hash("inst" + i + "-" + j) * insts.length))];
+        var win = HOURS[inst][dow];
+        var span = win.t - win.f;
+        if(span <= 0) continue;
+        var hour = win.f + Math.floor(hash("hour" + i + "-" + j + inst) * span);
+        var key = inst + "-" + hour;
+        if(used[key]) continue;
+        used[key] = true;
+
+        var r = hash("svc" + i + "-" + j + inst + hour);
+        var svc = SERVICES[Math.min(SERVICES.length - 1, Math.floor(r * SERVICES.length))];
+        var name = NAMES[Math.min(NAMES.length - 1, Math.floor(hash("name" + i + "-" + j + hour) * NAMES.length))];
+        var status;
+
+        if(i === 0 && hour <= NOWH){
+          status = hash("stat" + i + j + hour) > 0.9 ? "No-show" : "Completed";
+        } else {
+          status = hash("pend" + i + j + hour) > 0.82 ? "Pending" : "Confirmed";
+        }
+
+        var isNew = hash("new" + i + "-" + j + name) > 0.72;
+        var goals = [];
+        if(hash("g" + i + j) > 0.55) goals.push(goalsPool[Math.min(goalsPool.length - 1, Math.floor(hash("g2" + i + j) * goalsPool.length))]);
+
+        ref++;
+        out.push({
+          id:"bk" + ref,
+          ref:"MS-" + ref,
+          date:dayKey(date),
+          hour:hour,
+          instructorId:inst,
+          serviceId:svc.id,
+          client:{name:name, email:emailOf(name), phone:"(718) 555-0" + (100 + (ref % 800))},
+          isNew:isNew,
+          status:status,
+          goals:goals,
+          notes: hash("note" + i + j) > 0.7 ? "Prefers morning sessions." : "",
+          price:svc.price,
+          discount:0,
+          source:"website",
+          created:addDays(date, -Math.ceil(hash("c" + i + j) * 6))
+        });
+      }
+    }
+    state.seq = ref;
+    return out;
+  }
+
+  function seedFeed(){
+    return [
+      {id:"f1", time:"08:12", tag:"Answered", text:"Enquiry · “Do you have prenatal reformer?” — replied with Tue 11:00 and Thu 10:00, plus the first-visit offer."},
+      {id:"f2", time:"09:40", tag:"Reminder", text:"24-hour reminders sent to 6 clients for tomorrow. Two confirmed by reply."},
+      {id:"f3", time:"11:05", tag:"Waitlist", text:"Wed 07:00 spot opened — filled from the waitlist in four minutes."},
+      {id:"f4", time:"13:20", tag:"Flagged", text:"Second no-show this month for one client — deposit rule suggested."}
+    ];
+  }
+
+  state.bookings = seedBookings();
+  state.feed = seedFeed();
+
+  /* =========================================================
+     Helpers over bookings
+  ========================================================= */
+  function isBooked(instructorId, dateObj, hour){
+    var k = dayKey(dateObj);
+    return state.bookings.some(function(b){
+      return b.instructorId === instructorId && b.date === k && b.hour === hour && b.status !== "Cancelled";
+    });
+  }
+
+  function hoursFor(instructorId, dateObj){
+    var w = HOURS[instructorId][dateObj.getDay()];
+    return w ? w : null;
+  }
+
+  function slotsFor(dateObj){
+    var list = [];
+    var todayKey = dayKey(TODAY);
+    var isToday = dayKey(dateObj) === todayKey;
+
+    if(state.instructorId === "any"){
+      var all = {};
+      Object.keys(HOURS).forEach(function(id){
+        var w = hoursFor(id, dateObj);
+        if(w) for(var h=w.f; h<w.t; h++) all[h] = true;
+      });
+      Object.keys(all).map(Number).sort(function(a,b){return a-b;}).forEach(function(h){
+        if(isToday && h <= NOWH){ return; }
+        var free = Object.keys(HOURS).filter(function(id){
+          var w = hoursFor(id, dateObj);
+          return w && h >= w.f && h < w.t && !isBooked(id, dateObj, h);
+        });
+        list.push({hour:h, instructorId:free.length ? free[0] : null, available:free.length > 0});
+      });
+    } else {
+      var w = hoursFor(state.instructorId, dateObj);
+      if(w){
+        for(var h=w.f; h<w.t; h++){
+          if(isToday && h <= NOWH) continue;
+          list.push({hour:h, instructorId:state.instructorId, available:!isBooked(state.instructorId, dateObj, h)});
+        }
+      }
+    }
+    return list;
+  }
+
+  function hasOpenSlot(dateObj){
+    return slotsFor(dateObj).some(function(s){ return s.available; });
+  }
+
+  function hasOpenSlotFor(instructorId, dateObj){
+    var w = hoursFor(instructorId, dateObj);
+    if(!w) return false;
+    var isToday = dayKey(dateObj) === dayKey(TODAY);
+    for(var h=w.f; h<w.t; h++){
+      if(isToday && h <= NOWH) continue;
+      if(!isBooked(instructorId, dateObj, h)) return true;
+    }
+    return false;
+  }
+
+  function capacityFor(dateObj){
+    var n = 0;
+    Object.keys(HOURS).forEach(function(id){
+      var w = HOURS[id][dateObj.getDay()];
+      if(w) n += (w.t - w.f);
+    });
+    return n;
+  }
+
+  function bookingsOn(key){
+    return state.bookings.filter(function(b){ return b.date === key; });
+  }
+
+  function quote(){
+    var svc = serviceById(state.serviceId);
+    var base = svc ? svc.price : 0;
+    var first = state.details.experience === "first";
+    var discount = first ? Math.round(base * 0.2) : 0;
+    return {base:base, discount:discount, total:base - discount};
+  }
+
+  /* =========================================================
+     Toast
+  ========================================================= */
+  var toastTimer = null;
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  function nowHM(){
+    var d = new Date();
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function addFeed(tag, text){
+    state.feed.unshift({id:"f" + Date.now() + Math.random(), time:nowHM(), tag:tag, text:text});
+    if(state.feed.length > 14) state.feed.pop();
+  }
+
+  /* =========================================================
+     CLIENT — rendering
+  ========================================================= */
+  var STEP_LABELS = ["Session","Instructor","Time","Details","Confirm"];
+
+  function renderStepper(){
+    var s = document.getElementById("stepper");
+    var html = "";
+    for(var i=0;i<STEP_LABELS.length;i++){
+      var n = i + 1;
+      var cls = n < state.step ? "is-done" : (n === state.step ? "is-current" : "");
+      if(state.step > 5) cls = "is-done";
+      html += '<li class="' + cls + '"' + (n < state.step ? ' data-act="goto" data-step="' + n + '" style="cursor:pointer"' : '') + '>' +
+              '<b>' + pad(n) + '</b>' + STEP_LABELS[i] + '</li>';
+    }
+    s.innerHTML = html;
+    var count = document.getElementById("step-count");
+    if(state.step > 5) count.textContent = "Confirmed";
+    else count.textContent = "Step " + state.step + " of 5";
+  }
+
+  function renderClient(){
+    renderStepper();
+    var body = document.getElementById("step-body");
+    var html = "";
+
+    if(state.step === 1){
+      html += '<p class="pane-lead">Choose a session. We will match the instructor and the intake to it.</p>';
+      html += '<div class="choice-grid" role="group" aria-label="Sessions">';
+      SERVICES.forEach(function(s){
+        var sel = state.serviceId === s.id;
+        html += '<button type="button" class="choice' + (sel ? " is-selected" : "") + '" data-act="service" data-id="' + s.id + '" aria-pressed="' + sel + '">' +
+                  '<span class="name">' + esc(s.name) + '</span>' +
+                  '<span class="meta">' + esc(s.meta) + '</span>' +
+                  '<span class="desc">' + esc(s.desc) + '</span>' +
+                  '<span class="price">' + money(s.price) + '</span>' +
+                '</button>';
+      });
+      html += '</div>';
+      html += '<div class="pane-foot"><span class="pane-note">First visit? 20% comes off automatically at checkout.</span>' +
+              '<button type="button" class="btn btn-ink" data-act="next"' + (state.serviceId ? "" : " disabled") + '>Continue →</button></div>';
+    }
+
+    else if(state.step === 2){
+      html += '<p class="pane-lead">Choose who you would like to work with, or let us pick the first available.</p>';
+      html += '<div class="coach-grid" role="group" aria-label="Instructors">';
+      INSTRUCTORS.forEach(function(c){
+        var sel = state.instructorId === c.id;
+        var avail = "";
+        if(c.id !== "any"){
+          var free = DATE_LIST.slice(0,7).filter(function(d){ return hasOpenSlotFor(c.id, d); }).length;
+          avail = free + " day" + (free === 1 ? "" : "s") + " open this week";
+        }
+        html += '<button type="button" class="coach' + (sel ? " is-selected" : "") + '" data-act="instructor" data-id="' + c.id + '" aria-pressed="' + sel + '">' +
+                  '<span class="avatar">' + esc(c.initials) + '</span>' +
+                  '<span><span class="c-name">' + esc(c.name) + '</span>' +
+                  '<span class="c-spec">' + esc(c.spec) + '</span>' +
+                  (avail ? '<span class="c-avail">' + avail + '</span>' : '') +
+                  '</span></button>';
+      });
+      html += '</div>';
+      html += '<div class="pane-foot"><button type="button" class="btn btn-ghost" data-act="back">← Back</button>' +
+              '<button type="button" class="btn btn-ink" data-act="next">Continue →</button></div>';
+    }
+
+    else if(state.step === 3){
+      var date = DATE_LIST[state.dateIndex];
+      var slots = slotsFor(date);
+      var open = slots.filter(function(x){return x.available;}).length;
+
+      html += '<p class="pane-lead">Pick a day, then a time. Availability is live — it updates with every booking.</p>';
+      html += '<div class="date-strip" role="group" aria-label="Dates">';
+      DATE_LIST.forEach(function(d, i){
+        var any = hasOpenSlot(d);
+        html += '<button type="button" class="day' + (i === state.dateIndex ? " is-selected" : "") + '" data-act="date" data-index="' + i + '" aria-pressed="' + (i === state.dateIndex) + '"' + (any ? "" : " disabled") + '>' +
+                  '<span class="dow">' + d.toLocaleDateString("en-US",{weekday:"short"}) + '</span>' +
+                  '<span class="num">' + d.getDate() + '</span>' +
+                  '<span class="dot' + (any ? "" : " none") + '"></span>' +
+                '</button>';
+      });
+      html += '</div>';
+
+      html += '<div class="slot-head"><span class="lbl">' + fmtDayLong(date) + '</span><span class="tz">' + open + ' open · ET</span></div>';
+
+      if(open === 0){
+        html += '<div class="empty">No times left on this day. Try the next one — most days open a few slots.</div>';
+      } else {
+        html += '<div class="slots" role="group" aria-label="Times">';
+        slots.forEach(function(sl){
+          if(!sl.available) {
+            html += '<button type="button" class="slot" disabled><span class="t">' + fmtTime(sl.hour) + '</span><span class="who">booked</span></button>';
+            return;
+          }
+          var isSel = state.slot && state.slot.hour === sl.hour && state.slot.instructorId === sl.instructorId;
+          var who = coachById(sl.instructorId).name.split(" ")[0];
+          html += '<button type="button" class="slot' + (isSel ? " is-selected" : "") + '" data-act="slot" data-hour="' + sl.hour + '" data-inst="' + sl.instructorId + '" aria-pressed="' + !!isSel + '">' +
+                    '<span class="t">' + fmtTime(sl.hour) + '</span><span class="who">' + esc(who) + '</span></button>';
+        });
+        html += '</div>';
+        html += '<p class="slot-note">Sessions are 55 minutes. Arrive ten minutes early on your first visit; grip socks are on the house.</p>';
+      }
+
+      html += '<div class="pane-foot"><button type="button" class="btn btn-ghost" data-act="back">← Back</button>' +
+              '<button type="button" class="btn btn-ink" data-act="next"' + (state.slot ? "" : " disabled") + '>Continue →</button></div>';
+    }
+
+    else if(state.step === 4){
+      var d = state.details;
+      html += '<p class="pane-lead">Last part. This is what the instructor reads before you arrive — so the first ten minutes are not admin.</p>';
+      html += '<div class="form-grid" id="details-form">';
+      html += '<div class="f"><label for="firstName">First name</label><input id="firstName" name="firstName" type="text" autocomplete="given-name" value="' + esc(d.firstName) + '" placeholder="Lena"><span class="err" data-err="firstName"></span></div>';
+      html += '<div class="f"><label for="lastName">Last name</label><input id="lastName" name="lastName" type="text" autocomplete="family-name" value="' + esc(d.lastName) + '" placeholder="Ortiz"><span class="err" data-err="lastName"></span></div>';
+      html += '<div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" value="' + esc(d.email) + '" placeholder="lena@example.com"><span class="err" data-err="email"></span></div>';
+      html += '<div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" value="' + esc(d.phone) + '" placeholder="(718) 555-0142"><span class="err" data-err="phone"></span></div>';
+      html += '<div class="f full"><label>Experience</label><div class="radio-row" role="radiogroup" aria-label="Experience">';
+      [["first","First time"],["some","A few classes"],["regular","Regular"]].forEach(function(o){
+        html += '<label><input type="radio" name="experience" value="' + o[0] + '"' + (d.experience === o[0] ? " checked" : "") + '><span>' + o[1] + '</span></label>';
+      });
+      html += '</div></div>';
+      html += '<div class="f full"><label>What should we work on?</label><div class="goals">';
+      ["Posture","Strength","Recovery","Prenatal","Mobility"].forEach(function(g){
+        var on = d.goals.indexOf(g) !== -1;
+        html += '<button type="button" class="goal" data-act="goal" data-goal="' + g + '" aria-pressed="' + on + '">' + g + '</button>';
+      });
+      html += '</div></div>';
+      html += '<div class="f full"><label for="notes">Anything the instructor should know? (optional)</label><textarea id="notes" name="notes" placeholder="Old back injury, training for a half marathon, prefer no hands-on adjustments…">' + esc(d.notes) + '</textarea></div>';
+      html += '</div>';
+      html += '<div class="pane-foot"><button type="button" class="btn btn-ghost" data-act="back">← Back</button>' +
+              '<button type="button" class="btn btn-ink" data-act="next">Review booking →</button></div>';
+    }
+
+    else if(state.step === 5){
+      var svc = serviceById(state.serviceId);
+      var q = quote();
+      var date2 = DATE_LIST[state.dateIndex];
+      var coach = coachById(state.slot ? state.slot.instructorId : state.instructorId);
+      var fullName = (state.details.firstName + " " + state.details.lastName).trim();
+
+      html += '<p class="pane-lead">One look before it is booked. Nothing is charged online — you pay at the studio.</p>';
+      html += '<div class="summary">';
+      html += '<div class="sum-row"><span class="k">Session</span><span class="v">' + esc(svc.name) + ' · ' + svc.minutes + ' min</span></div>';
+      html += '<div class="sum-row"><span class="k">When</span><span class="v">' + fmtDay(date2) + ' · ' + fmtTime(state.slot.hour) + '</span></div>';
+      html += '<div class="sum-row"><span class="k">Instructor</span><span class="v">' + esc(coach.name) + '</span></div>';
+      html += '<div class="sum-row"><span class="k">Client</span><span class="v">' + esc(fullName) + '<br><span style="font-weight:400;color:var(--muted);font-size:.78rem">' + esc(state.details.email) + '</span></span></div>';
+      if(state.details.goals.length){
+        html += '<div class="sum-row"><span class="k">Focus</span><span class="v">' + esc(state.details.goals.join(" · ")) + '</span></div>';
+      }
+      html += '<div class="sum-row"><span class="k">Session fee</span><span class="v">' + money(q.base) + '</span></div>';
+      if(q.discount){
+        html += '<div class="sum-row discount"><span class="k">First visit — 20%</span><span class="v">−' + money(q.discount) + '</span></div>';
+      }
+      html += '<div class="sum-row"><span class="k">Deposit</span><span class="v">$0</span></div>';
+      html += '<div class="sum-row total"><span class="k">Due at the studio</span><span class="v">' + money(q.total) + '</span></div>';
+      html += '</div>';
+      html += '<div class="confirm-block"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.6.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg>' +
+              '<p>Your spot is held for 15 minutes. The studio gets the intake immediately and the AI front desk sends prep notes, directions and a 24-hour reminder.</p></div>';
+      html += '<div class="pane-foot"><button type="button" class="btn btn-ghost" data-act="back">← Back</button>' +
+              '<button type="button" class="btn btn-ink" data-act="confirm">Confirm booking · ' + money(q.total) + '</button></div>';
+    }
+
+    else if(state.step === 6){
+      var b = state.lastBooking;
+      var s2 = serviceById(b.serviceId);
+      var d3 = parseKey(b.date);
+      var c2 = coachById(b.instructorId);
+      html += '<div class="success">' +
+                '<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5 5L20 6.5"/></svg></div>' +
+                '<h3>You are booked.</h3>' +
+                '<p class="ref">' + b.ref + '</p>' +
+                '<div class="summary">' +
+                  '<div class="sum-row"><span class="k">Session</span><span class="v">' + esc(s2.name) + '</span></div>' +
+                  '<div class="sum-row"><span class="k">When</span><span class="v">' + fmtDay(d3) + ' · ' + fmtTime(b.hour) + '</span></div>' +
+                  '<div class="sum-row"><span class="k">Instructor</span><span class="v">' + esc(c2.name) + '</span></div>' +
+                  '<div class="sum-row"><span class="k">Client</span><span class="v">' + esc(b.client.name) + '</span></div>' +
+                  '<div class="sum-row total"><span class="k">Due at the studio</span><span class="v">' + money(b.price - b.discount) + '</span></div>' +
+                '</div>' +
+                '<div class="success-actions">' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-act="ics">Add to calendar</button>' +
+                  '<button type="button" class="btn btn-ink btn-sm" data-act="admin">See it in the dashboard →</button>' +
+                '</div>' +
+                '<div style="margin-top:16px"><button type="button" class="btn btn-ghost btn-sm" data-act="restart">Book another session</button></div>' +
+              '</div>';
+    }
+
+    body.innerHTML = html;
+
+    if(state.step === 4){
+      var first = document.getElementById("firstName");
+      if(first && !first.value) setTimeout(function(){ first.focus(); }, 60);
+    }
+  }
+
+  /* =========================================================
+     CLIENT — interactions
+  ========================================================= */
+  function goStep(n){
+    state.step = n;
+    renderClient();
+    var card = document.getElementById("booking-card");
+    if(card && card.getBoundingClientRect().top < 0){
+      window.scrollTo({top: card.offsetTop - 78, behavior:"smooth"});
+    }
+  }
+
+  function validateDetails(){
+    var d = state.details, ok = true;
+    var errs = {
+      firstName: d.firstName.trim() ? "" : "First name is needed.",
+      lastName:  d.lastName.trim() ? "" : "Last name is needed.",
+      email:     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim()) ? "" : "That email looks off.",
+      phone:     d.phone.trim().length >= 7 ? "" : "A number the studio can text."
+    };
+    Object.keys(errs).forEach(function(k){
+      var el = document.querySelector('[data-err="' + k + '"]');
+      var input = document.getElementById(k);
+      if(el) el.textContent = errs[k];
+      if(input){
+        input.classList.toggle("invalid", !!errs[k]);
+        if(errs[k] && ok){ input.focus(); }
+      }
+      if(errs[k]) ok = false;
+    });
+    return ok;
+  }
+
+  function confirmBooking(){
+    var svc = serviceById(state.serviceId);
+    var q = quote();
+    var date = DATE_LIST[state.dateIndex];
+    var coachId = state.slot.instructorId;
+    state.seq++;
+    var b = {
+      id:"bk" + state.seq,
+      ref:"MS-" + state.seq,
+      date:dayKey(date),
+      hour:state.slot.hour,
+      instructorId:coachId,
+      serviceId:svc.id,
+      client:{
+        name:(state.details.firstName + " " + state.details.lastName).trim(),
+        email:state.details.email.trim(),
+        phone:state.details.phone.trim()
+      },
+      isNew:state.details.experience === "first",
+      status:"Confirmed",
+      goals:state.details.goals.slice(),
+      notes:state.details.notes.trim(),
+      price:q.base,
+      discount:q.discount,
+      source:"website",
+      created:new Date()
+    };
+    state.bookings.push(b);
+    state.lastBooking = b;
+    addFeed("Booked", b.client.name + " · " + svc.name + " " + fmtDay(date) + " " + fmtTime(b.hour) + " — intake saved, prep notes and reminder scheduled.");
+    state.step = 6;
+    renderClient();
+    toast("Booking " + b.ref + " confirmed — sent to the studio dashboard.");
+  }
+
+  /* ICS download */
+  function downloadICS(b){
+    var svc = serviceById(b.serviceId);
+    var start = parseKey(b.date);
+    start.setHours(b.hour, 0, 0, 0);
+    var end = new Date(start.getTime() + svc.minutes * 60000);
+    var fmt = function(dt){
+      return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    };
+    var coach = coachById(b.instructorId).name;
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Northfold Studio//Studio OS//EN",
+      "BEGIN:VEVENT",
+      "UID:" + b.id + "@northfold.studio",
+      "DTSTAMP:" + fmt(new Date()),
+      "DTSTART:" + fmt(start),
+      "DTEND:" + fmt(end),
+      "SUMMARY:" + svc.name + " — Morrow Studio",
+      "LOCATION:118 Wythe Ave, Brooklyn, NY",
+      "DESCRIPTION:Booking " + b.ref + " with " + coach + ". Arrive 10 minutes early.",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+    var blob = new Blob([lines.join("\r\n")], {type:"text/calendar;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "morrow-" + b.ref + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    toast("Calendar file downloaded.");
+  }
+
+  /* =========================================================
+     ADMIN — rendering
+  ========================================================= */
+  function bookingsInRange(startKey, days){
+    var start = parseKey(startKey);
+    var out = [];
+    for(var i=0;i<days;i++){
+      var k = dayKey(addDays(start, i));
+      state.bookings.forEach(function(b){ if(b.date === k) out.push(b); });
+    }
+    return out;
+  }
+
+  function renderKPIs(){
+    var todayK = dayKey(TODAY);
+    var todayB = bookingsOn(todayK).filter(function(b){ return b.status !== "Cancelled"; });
+    var cap = capacityFor(TODAY);
+    var util = cap ? Math.round(todayB.length / cap * 100) : 0;
+
+    var week = bookingsInRange(todayK, 7).filter(function(b){ return b.status !== "Cancelled"; });
+    var rev = week.reduce(function(n,b){ return n + (b.price - b.discount); }, 0);
+    var fresh = week.filter(function(b){ return b.isNew; }).length;
+    var aiCount = state.feed.filter(function(f){return f.tag==="Answered";}).length;
+
+    var html = "";
+    html += '<div class="kpi"><span class="kl">Sessions today</span><span class="kv">' + todayB.length + '<small> of ' + cap + ' slots</small></span><span class="kd">' + todayB.filter(function(b){return b.status==="Completed";}).length + ' completed so far</span></div>';
+    html += '<div class="kpi"><span class="kl">Utilisation</span><span class="kv">' + util + '%</span><span class="meter"><i style="width:' + Math.min(util,100) + '%"></i></span><span class="kd">' + (util >= 60 ? "Above the 60% target" : "Room to fill — push the waitlist") + '</span></div>';
+    html += '<div class="kpi accent"><span class="kl">Booked · next 7 days</span><span class="kv">' + money(rev) + '</span><span class="kd">' + week.length + ' sessions on the books</span></div>';
+    html += '<div class="kpi"><span class="kl">New clients</span><span class="kv">' + fresh + '<small> this week</small></span><span class="kd">' + aiCount + ' enquir' + (aiCount === 1 ? 'y' : 'ies') + ' answered by AI</span></div>';
+
+    document.getElementById("kpi-row").innerHTML = html;
+    document.getElementById("admin-stamp").textContent = TODAYIER();
+  }
+
+  function TODAYIER(){
+    return new Date().toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}) + " · " + nowHM();
+  }
+
+  function renderAdminDates(){
+    var html = "";
+    for(var i=0;i<DAYS;i++){
+      var d = addDays(TODAY, i);
+      var k = dayKey(d);
+      var label = i === 0 ? "Today" : d.toLocaleDateString("en-US",{weekday:"short"});
+      html += '<button type="button" class="dchip" data-act="adm-date" data-date="' + k + '" aria-pressed="' + (state.adminDate === k) + '">' + label + '<b>' + d.getDate() + '</b></button>';
+    }
+    document.getElementById("admin-dates").innerHTML = html;
+  }
+
+  function renderFilters(){
+    var opts = [["all","All"],["Confirmed","Confirmed"],["Pending","Pending"],["Completed","Completed"]];
+    var list = bookingsOn(state.adminDate).filter(function(b){ return b.status !== "Cancelled" && b.status !== "No-show"; });
+    var html = "";
+    opts.forEach(function(o){
+      var n = o[0] === "all" ? list.length : list.filter(function(b){ return b.status === o[0]; }).length;
+      html += '<button type="button" class="fchip" data-act="filter" data-filter="' + o[0] + '" aria-pressed="' + (state.filter === o[0]) + '">' + o[1] + ' ' + n + '</button>';
+    });
+    document.getElementById("admin-filters").innerHTML = html;
+  }
+
+  function filteredBookings(){
+    var q = state.query.trim().toLowerCase();
+    return bookingsOn(state.adminDate)
+      .filter(function(b){
+        if(state.filter !== "all" && b.status !== state.filter) return false;
+        if(b.status === "Cancelled" || b.status === "No-show") return false;
+        if(!q) return true;
+        var inst = coachById(b.instructorId).name;
+        var svc = serviceById(b.serviceId).name;
+        return (b.client.name + " " + svc + " " + inst + " " + b.ref).toLowerCase().indexOf(q) !== -1;
+      })
+      .sort(function(a,b){ return a.hour - b.hour; });
+  }
+
+  function renderScheduleList(){
+    var list = filteredBookings();
+    var el = document.getElementById("schedule-list");
+    var count = document.getElementById("schedule-count");
+    var d = parseKey(state.adminDate);
+    document.getElementById("schedule-title").textContent = fmtDayLong(d);
+    count.textContent = list.length + " session" + (list.length === 1 ? "" : "s");
+
+    if(!list.length){
+      el.innerHTML = '<div class="empty-rows">No sessions match this view. Try another day or clear the search.</div>';
+      return;
+    }
+
+    var html = "";
+    list.forEach(function(b){
+      var svc = serviceById(b.serviceId);
+      var inst = coachById(b.instructorId).name;
+      var chipCls = b.status === "No-show" ? "chip-Noshow" : "chip-" + b.status;
+      var isNew = state.lastBooking && state.lastBooking.id === b.id;
+      html += '<button type="button" class="row' + (isNew ? " new" : "") + '" data-act="open-booking" data-id="' + b.id + '">' +
+                '<span class="rt">' + fmtTime(b.hour) + '</span>' +
+                '<span class="rm"><b>' + esc(b.client.name) + (b.isNew ? ' <span style="font-family:var(--font-mono);font-size:7.6px;letter-spacing:.08em;color:var(--accent)">NEW</span>' : '') + '</b><em>' + esc(svc.name) + ' · ' + esc(inst) + '</em></span>' +
+                '<span class="chip ' + chipCls + '">' + b.status + '</span>' +
+                '<span class="rp">' + money(b.price - b.discount) + '</span>' +
+              '</button>';
+    });
+    el.innerHTML = html;
+  }
+
+  function renderRevenue(){
+    var start = parseKey(state.adminDate);
+    var days = [], max = 1, total = 0;
+    for(var i=0;i<7;i++){
+      var d = addDays(start, i);
+      var k = dayKey(d);
+      var v = state.bookings.filter(function(b){ return b.date === k && b.status !== "Cancelled"; })
+                            .reduce(function(n,b){ return n + (b.price - b.discount); }, 0);
+      days.push({d:d, v:v});
+      max = Math.max(max, v);
+      total += v;
+    }
+    var html = "";
+    days.forEach(function(x, i){
+      var h = Math.max(2, Math.round(x.v / max * 100));
+      var label = i === 0 ? "Today" : x.d.toLocaleDateString("en-US",{weekday:"short"});
+      html += '<div class="bar' + (i === 0 ? " today" : "") + '" title="' + fmtDay(x.d) + ' · ' + money(x.v) + '">' +
+                '<div class="bfill" style="height:' + h + '%"></div>' +
+                '<span class="bl">' + label + '</span>' +
+              '</div>';
+    });
+    document.getElementById("rev-bars").innerHTML = html;
+    document.getElementById("rev-sum").textContent = money(total);
+  }
+
+  var TONE_TEXT = {
+    warm:"Hi — lovely to hear from you. We have {time} open this week, and I have held it for 24 hours. Want me to confirm it and send the intake?",
+    concise:"Hi — {time} is open this week. Confirm and I will send the intake form and directions.",
+    formal:"Thank you for your enquiry. A place is available {time} this week. Please confirm at your convenience and we will forward the intake details."
+  };
+
+  function renderAI(){
+    var preview = document.getElementById("reply-preview");
+    var time = "Thursday at 10:00";
+    preview.textContent = TONE_TEXT[state.tone].replace("{time}", time);
+
+    var autoState = document.getElementById("auto-state");
+    autoState.textContent = state.autoReply ? "On — replies in about two minutes" : "Off — drafts wait for the front desk";
+    document.getElementById("auto-toggle").checked = state.autoReply;
+
+    var html = "";
+    state.feed.slice(0,5).forEach(function(f){
+      html += '<li><span class="ft">' + f.time + '</span><span><span class="tag">' + esc(f.tag) + '</span><p>' + esc(f.text) + '</p></span></li>';
+    });
+    document.getElementById("feed").innerHTML = html;
+  }
+
+  function renderAdmin(){
+    renderKPIs();
+    renderAdminDates();
+    renderFilters();
+    renderScheduleList();
+    renderRevenue();
+    renderAI();
+  }
+
+  /* =========================================================
+     Drawer
+  ========================================================= */
+  function openBooking(id){
+    var b = null;
+    state.bookings.forEach(function(x){ if(x.id === id) b = x; });
+    if(!b) return;
+    state.selected = id;
+    renderDrawer();
+    document.body.classList.add("drawer-open");
+    document.getElementById("drawer").setAttribute("aria-hidden","false");
+  }
+
+  function closeDrawer(){
+    state.selected = null;
+    document.body.classList.remove("drawer-open");
+    document.getElementById("drawer").setAttribute("aria-hidden","true");
+  }
+
+  function renderDrawer(){
+    var b = null;
+    state.bookings.forEach(function(x){ if(x.id === state.selected) b = x; });
+    if(!b) return;
+
+    var svc = serviceById(b.serviceId);
+    var inst = coachById(b.instructorId);
+    var d = parseKey(b.date);
+    var chipCls = b.status === "No-show" ? "chip-Noshow" : "chip-" + b.status;
+
+    document.getElementById("drawer-ref").textContent = b.ref + " · " + b.status;
+    document.getElementById("drawer-name").textContent = b.client.name;
+
+    var html = "";
+    html += '<ul class="dl">' +
+              '<li><span class="k">Session</span><span class="v">' + esc(svc.name) + '<br><span style="font-weight:400;color:var(--muted);font-size:.78rem">' + svc.minutes + ' minutes · ' + money(b.price - b.discount) + '</span></span></li>' +
+              '<li><span class="k">When</span><span class="v">' + fmtDay(d) + '<br><span style="font-weight:400;color:var(--muted);font-size:.78rem">' + fmtTime(b.hour) + ' — ' + fmtTime(b.hour + 1) + ' ET</span></span></li>' +
+              '<li><span class="k">Instructor</span><span class="v">' + esc(inst.name) + '</span></li>' +
+              '<li><span class="k">Contact</span><span class="v" style="font-weight:400">' + esc(b.client.email) + '<br>' + esc(b.client.phone) + '</span></li>' +
+              '<li><span class="k">Status</span><span class="v"><span class="chip ' + chipCls + '">' + b.status + '</span></span></li>' +
+            '</ul>';
+
+    if(b.goals && b.goals.length){
+      html += '<div class="drawer-sec"><h4>Focus</h4><div class="goals">';
+      b.goals.forEach(function(g){ html += '<span class="goal" aria-pressed="true" style="pointer-events:none">' + esc(g) + '</span>'; });
+      html += '</div></div>';
+    }
+
+    if(b.notes){
+      html += '<div class="drawer-sec"><h4>Intake notes</h4><div class="note-box">' + esc(b.notes) + '</div></div>';
+    } else {
+      html += '<div class="drawer-sec"><h4>Intake notes</h4><div class="note-box">No notes. The AI front desk asked about injuries, goals and experience before the booking was confirmed.</div></div>';
+    }
+
+    html += '<div class="drawer-sec"><h4>Activity</h4><ul class="timeline">';
+    html += '<li><b>Booked online</b>' + esc(b.client.name) + ' · ' + esc(svc.name) + '</li>';
+    html += '<li><b>Intake saved</b>Experience, focus and notes attached to the booking.</li>';
+    html += '<li><b>Reminder scheduled</b>24 hours before, by SMS and email.</li>';
+    if(b.status === "Completed") html += '<li><b>Checked in</b>Session completed at the studio.</li>';
+    if(b.status === "Cancelled") html += '<li><b>Cancelled</b>Spot released back to the calendar.</li>';
+    if(b.status === "No-show") html += '<li><b>No-show</b>Flagged for the front desk.</li>';
+    html += '</ul></div>';
+
+    html += '<div class="drawer-actions">';
+    if(b.status === "Pending") html += '<button class="btn btn-ink btn-sm" type="button" data-act="set-status" data-id="' + b.id + '" data-status="Confirmed">Confirm booking</button>';
+    if(b.status === "Confirmed") html += '<button class="btn btn-ink btn-sm" type="button" data-act="set-status" data-id="' + b.id + '" data-status="Completed">Check in · complete</button>';
+    if(b.status === "Confirmed") html += '<button class="btn btn-ghost btn-sm" type="button" data-act="remind" data-id="' + b.id + '">Send reminder</button>';
+    if(b.status === "Pending" || b.status === "Confirmed") html += '<button class="btn btn-ghost btn-sm" type="button" data-act="set-status" data-id="' + b.id + '" data-status="Cancelled">Cancel</button>';
+    if(b.status === "Cancelled") html += '<button class="btn btn-ink btn-sm" type="button" data-act="set-status" data-id="' + b.id + '" data-status="Confirmed">Restore</button>';
+    if(b.status === "Completed") html += '<button class="btn btn-ghost btn-sm" type="button" data-act="set-status" data-id="' + b.id + '" data-status="Confirmed">Reopen</button>';
+    html += '</div>';
+
+    document.getElementById("drawer-body").innerHTML = html;
+  }
+
+  function setStatus(id, status){
+    var b = null;
+    state.bookings.forEach(function(x){ if(x.id === id) b = x; });
+    if(!b) return;
+    b.status = status;
+    var label = {Confirmed:"confirmed", Completed:"completed", Cancelled:"cancelled", Pending:"moved to pending"}[status] || status.toLowerCase();
+    addFeed("Front desk", b.client.name + " · " + b.ref + " " + label + " from the operator view.");
+    renderAdmin();
+    if(state.selected) renderDrawer();
+    toast(b.client.name + " · " + label);
+  }
+
+  /* =========================================================
+     View switching
+  ========================================================= */
+  function setView(view){
+    state.view = view;
+    document.getElementById("client-view").hidden = view !== "client";
+    document.getElementById("admin-view").hidden = view !== "admin";
+    document.querySelectorAll('[data-act="view"]').forEach(function(btn){
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-view") === view));
+    });
+    if(view === "admin") renderAdmin();
+    else renderClient();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  /* =========================================================
+     Global events
+  ========================================================= */
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-act]");
+    if(!t) return;
+    var act = t.getAttribute("data-act");
+
+    switch(act){
+      case "view":
+        setView(t.getAttribute("data-view"));
+        break;
+
+      case "service":
+        state.serviceId = t.getAttribute("data-id");
+        state.slot = null;
+        renderClient();
+        break;
+
+      case "instructor":
+        state.instructorId = t.getAttribute("data-id");
+        state.slot = null;
+        renderClient();
+        break;
+
+      case "date":
+        state.dateIndex = Number(t.getAttribute("data-index"));
+        state.slot = null;
+        renderClient();
+        break;
+
+      case "slot":
+        state.slot = {hour:Number(t.getAttribute("data-hour")), instructorId:t.getAttribute("data-inst")};
+        renderClient();
+        break;
+
+      case "goal":
+        var g = t.getAttribute("data-goal");
+        var idx = state.details.goals.indexOf(g);
+        if(idx === -1) state.details.goals.push(g); else state.details.goals.splice(idx,1);
+        t.setAttribute("aria-pressed", String(idx === -1));
+        break;
+
+      case "next":
+        if(state.step === 1 && !state.serviceId) return;
+        if(state.step === 2 && !state.instructorId) return;
+        if(state.step === 3 && !state.slot) return;
+        if(state.step === 4 && !validateDetails()) return;
+        if(state.step === 2){
+          for(var di=0; di<DATE_LIST.length; di++){
+            if(hasOpenSlot(DATE_LIST[di])){ state.dateIndex = di; break; }
+          }
+          state.slot = null;
+        }
+        goStep(state.step + 1);
+        break;
+
+      case "back":
+        if(state.step > 1) goStep(state.step - 1);
+        break;
+
+      case "goto":
+        var target = Number(t.getAttribute("data-step"));
+        if(target && target < state.step) goStep(target);
+        break;
+
+      case "confirm":
+        confirmBooking();
+        break;
+
+      case "ics":
+        if(state.lastBooking) downloadICS(state.lastBooking);
+        break;
+
+      case "admin":
+        setView("admin");
+        if(state.lastBooking){
+          state.adminDate = state.lastBooking.date;
+          renderAdmin();
+        }
+        break;
+
+      case "restart":
+        state.step = 1;
+        state.serviceId = null;
+        state.instructorId = "any";
+        state.dateIndex = 0;
+        state.slot = null;
+        renderClient();
+        window.scrollTo({top:0, behavior:"smooth"});
+        break;
+
+      case "reset":
+        state.bookings = seedBookings();
+        state.feed = seedFeed();
+        state.lastBooking = null;
+        state.selected = null;
+        state.step = 1;
+        state.serviceId = null;
+        state.instructorId = "any";
+        state.dateIndex = 0;
+        state.slot = null;
+        state.details = {firstName:"", lastName:"", email:"", phone:"", experience:"first", goals:[], notes:""};
+        state.query = "";
+        state.filter = "all";
+        document.getElementById("admin-search").value = "";
+        closeDrawer();
+        renderClient();
+        if(state.view === "admin") renderAdmin();
+        toast("Demo reset to its original state.");
+        break;
+
+      case "adm-date":
+        state.adminDate = t.getAttribute("data-date");
+        renderAdminDates();
+        renderFilters();
+        renderScheduleList();
+        renderRevenue();
+        break;
+
+      case "filter":
+        state.filter = t.getAttribute("data-filter");
+        renderFilters();
+        renderScheduleList();
+        break;
+
+      case "open-booking":
+        openBooking(t.getAttribute("data-id"));
+        break;
+
+      case "close-drawer":
+        closeDrawer();
+        break;
+
+      case "set-status":
+        setStatus(t.getAttribute("data-id"), t.getAttribute("data-status"));
+        break;
+
+      case "remind":
+        var rb = null;
+        state.bookings.forEach(function(x){ if(x.id === t.getAttribute("data-id")) rb = x; });
+        if(rb){
+          addFeed("Reminder", "Reminder sent to " + rb.client.name + " for " + fmtDay(parseKey(rb.date)) + " " + fmtTime(rb.hour) + ".");
+          renderAI();
+          toast("Reminder sent to " + rb.client.name + ".");
+        }
+        break;
+
+      case "simulate":
+        var example = ["“Do you have anything for a beginner with a bad back?”","“What does a 10-session pack cost?”","“Can I bring my sister to a duet?”"][Math.floor(Math.random()*3)];
+        if(state.autoReply){
+          addFeed("Answered", "Enquiry · " + example + " — replied in 96 seconds with the next two openings and the first-visit offer.");
+          toast("Enquiry answered by the AI front desk.");
+        } else {
+          addFeed("Draft", "Enquiry · " + example + " — draft reply waiting for the front desk.");
+          toast("Draft waiting for review (auto-reply is off).");
+        }
+        renderAI();
+        break;
+
+      case "tone":
+        break;
+    }
+  });
+
+  /* details typing */
+  document.addEventListener("input", function(e){
+    var el = e.target;
+    if(!el || !el.name) return;
+    if(el.name === "experience"){
+      state.details.experience = el.value;
+      return;
+    }
+    if(Object.prototype.hasOwnProperty.call(state.details, el.name)){
+      state.details[el.name] = el.value;
+      if(el.classList.contains("invalid")){
+        el.classList.remove("invalid");
+        var err = document.querySelector('[data-err="' + el.name + '"]');
+        if(err) err.textContent = "";
+      }
+      var cont = document.querySelector('[data-act="next"]');
+      if(cont && state.step === 4) cont.disabled = false;
+    }
+  });
+
+  document.addEventListener("change", function(e){
+    if(e.target && e.target.id === "tone"){
+      state.tone = e.target.value;
+      renderAI();
+    }
+    if(e.target && e.target.id === "auto-toggle"){
+      state.autoReply = e.target.checked;
+      renderAI();
+      toast(state.autoReply ? "Auto-reply on." : "Auto-reply off — drafts for review.");
+    }
+    if(e.target && e.target.name === "experience"){
+      state.details.experience = e.target.value;
+    }
+  });
+
+  var search = document.getElementById("admin-search");
+  if(search){
+    search.addEventListener("input", function(){
+      state.query = search.value;
+      renderScheduleList();
+    });
+  }
+
+  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeDrawer();
+  });
+
+  /* =========================================================
+     Init
+  ========================================================= */
+  renderClient();
+  renderAdmin();
+  setView("client");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Northfold Studio — Websites &amp; AI systems, built by one person</title>
+<meta name="description" content="Northfold is a one-person web and AI studio in New York and Seoul. High-conversion websites, booking systems and AI workflows for small businesses. One point of contact, from first call to launch." />
+<meta name="theme-color" content="#F4F1E9" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314140F'/%3E%3Cpath d='M16 6l7 10-7 10-7-10z' fill='%23F4F1E9'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+/* ---------------------------------------------------------------
+   Northfold Studio — design tokens
+--------------------------------------------------------------- */
+:root{
+  --paper:#F4F1E9;
+  --paper-2:#ECE8DD;
+  --paper-3:#E3DED0;
+  --ink:#14140F;
+  --ink-2:#2A2A22;
+  --body:#4E4B42;
+  --muted:#7A7566;
+  --line:#D8D2C2;
+  --line-strong:#BEB6A2;
+  --accent:#9C4A2B;
+  --accent-soft:#C4795A;
+  --font-display:"Instrument Serif", "Times New Roman", serif;
+  --font-sans:"Inter", "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wrap:1240px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html[lang="ko"]{
+  --font-display:"Pretendard", "Pretendard Variable", "Inter", -apple-system, sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; overflow-x:clip}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+/* paper grain */
+.grain{
+  position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+::selection{background:var(--ink); color:var(--paper)}
+
+img,svg{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+.wrap{width:100%; max-width:var(--wrap); margin:0 auto; padding:0 clamp(20px,4vw,56px)}
+
+/* type ------------------------------------------------------- */
+.display{
+  font-family:var(--font-display);
+  font-weight:400;
+  line-height:1.02;
+  letter-spacing:-.018em;
+}
+h1.display{font-size:clamp(2.9rem,6.2vw,5.4rem)}
+h2.display{font-size:clamp(2.1rem,4vw,3.5rem); line-height:1.06}
+h3{font-size:1.05rem; font-weight:500; letter-spacing:-.01em; margin:0}
+html[lang="ko"] .display{font-weight:600; letter-spacing:-.035em; line-height:1.16}
+html[lang="ko"] h1.display{font-size:clamp(2.3rem,4.6vw,4rem)}
+html[lang="ko"] h2.display{font-size:clamp(1.8rem,3.1vw,2.8rem)}
+html[lang="ko"] h3{font-weight:600}
+
+.mono{
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:400;
+}
+html[lang="ko"] .mono{font-family:var(--font-sans); font-weight:600; letter-spacing:.1em; font-size:.71rem}
+
+p{margin:0}
+.lede{font-size:clamp(1.02rem,1.35vw,1.18rem); line-height:1.65; color:var(--body); font-weight:300}
+html[lang="ko"] .lede{font-weight:400; line-height:1.75; color:var(--body)}
+
+.eyebrow{display:flex; align-items:center; gap:12px; color:var(--muted)}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--line-strong); flex:none}
+.section-index{color:var(--accent)}
+
+/* buttons ---------------------------------------------------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:15px 26px; border:1px solid var(--ink); border-radius:2px;
+  font-family:var(--font-mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase;
+  background:transparent; color:var(--ink);
+  transition:background .45s var(--ease), color .45s var(--ease), transform .45s var(--ease), border-color .45s var(--ease);
+  white-space:nowrap;
+}
+html[lang="ko"] .btn{font-family:var(--font-sans); font-weight:600; letter-spacing:.05em; font-size:.78rem}
+.btn:hover{transform:translateY(-1px)}
+.btn--ink{background:var(--ink); color:var(--paper)}
+.btn--ink:hover{background:var(--accent); border-color:var(--accent)}
+.btn--ghost:hover{background:var(--ink); color:var(--paper)}
+.btn .arw{transition:transform .45s var(--ease)}
+.btn:hover .arw{transform:translateX(4px)}
+
+.link{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase;
+  padding-bottom:4px; border-bottom:1px solid currentColor;
+  transition:color .3s var(--ease), gap .3s var(--ease);
+}
+html[lang="ko"] .link{font-family:var(--font-sans); font-weight:600; letter-spacing:.04em; font-size:.8rem}
+.link:hover{color:var(--accent); gap:12px}
+
+/* header ----------------------------------------------------- */
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:60;
+  transition:background .5s var(--ease), border-color .5s var(--ease), backdrop-filter .5s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.site-header.is-scrolled{
+  background:rgba(244,241,233,.82);
+  backdrop-filter:blur(16px) saturate(120%);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  border-bottom-color:var(--line);
+}
+.head-inner{display:flex; align-items:center; justify-content:space-between; gap:24px; height:78px}
+.brand{display:flex; align-items:center; gap:11px; flex:none}
+.brand svg{width:26px; height:26px}
+.brand-name{font-family:var(--font-mono); font-size:.78rem; letter-spacing:.26em; text-transform:uppercase; font-weight:500}
+html[lang="ko"] .brand-name{font-family:var(--font-mono); letter-spacing:.26em}
+
+.nav{display:flex; align-items:center; gap:30px}
+.nav a{font-size:.82rem; color:var(--body); position:relative; padding:6px 0; transition:color .3s}
+.nav a::after{
+  content:""; position:absolute; left:0; bottom:0; width:100%; height:1px;
+  background:var(--ink); transform:scaleX(0); transform-origin:left; transition:transform .5s var(--ease);
+}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+html[lang="ko"] .nav a{font-size:.85rem; font-weight:500}
+
+.head-right{display:flex; align-items:center; gap:18px}
+.lang{display:flex; align-items:center; border:1px solid var(--line-strong); border-radius:2px; overflow:hidden}
+.lang button{
+  border:0; background:transparent; padding:7px 11px;
+  font-family:var(--font-mono); font-size:.63rem; letter-spacing:.12em; color:var(--muted);
+  transition:background .3s, color .3s;
+}
+.lang button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.lang button:not([aria-pressed="true"]):hover{color:var(--ink)}
+.head-cta{padding:11px 18px}
+
+.burger{display:none; width:44px; height:44px; border:1px solid var(--line-strong); background:transparent; border-radius:2px; padding:0; align-items:center; justify-content:center}
+.burger span{display:block; width:16px; height:1px; background:var(--ink); position:relative}
+.burger span::before,.burger span::after{content:""; position:absolute; left:0; width:16px; height:1px; background:var(--ink); transition:transform .3s}
+.burger span::before{top:-5px}
+.burger span::after{top:5px}
+
+.mobile-menu{
+  position:fixed; inset:0; z-index:55; background:var(--paper);
+  padding:110px 24px 40px; display:flex; flex-direction:column; gap:6px;
+  transform:translateY(-100%); transition:transform .6s var(--ease);
+  visibility:hidden;
+}
+.mobile-menu.open{transform:translateY(0); visibility:visible}
+.mobile-menu a{font-family:var(--font-display); font-size:2rem; padding:12px 0; border-bottom:1px solid var(--line)}
+.mobile-menu .mm-lang{margin-top:auto; display:flex; gap:8px; padding-top:26px}
+
+/* hero ------------------------------------------------------- */
+.hero{
+  position:relative; z-index:1; padding:clamp(120px,14vh,168px) 0 clamp(48px,7vw,80px);
+  background:radial-gradient(760px 620px at 92% 4%, rgba(156,74,43,.10), rgba(156,74,43,0) 68%);
+}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:clamp(32px,5vw,72px); align-items:center}
+.hero h1{margin:26px 0 0}
+.hero .h1-em{font-style:italic; color:var(--accent)}
+html[lang="ko"] .h1-em{font-style:normal; color:var(--accent)}
+.hero .lede{margin-top:26px; max-width:31em}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:38px}
+
+.hero-stats{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+  margin:56px 0 0; padding:0; list-style:none; border-top:1px solid var(--line);
+}
+.hero-stats li{padding:16px 18px 0 0; display:flex; flex-direction:column; gap:4px}
+.hero-stats li + li{border-left:1px solid var(--line); padding-left:18px}
+.hero-stats b{font-family:var(--font-display); font-weight:400; font-size:1.55rem; letter-spacing:-.01em; line-height:1.1}
+html[lang="ko"] .hero-stats b{font-family:var(--font-sans); font-weight:600; font-size:1.02rem; letter-spacing:-.02em}
+.hero-stats span{font-size:.74rem; color:var(--muted); line-height:1.4}
+
+/* device mock ------------------------------------------------ */
+.device-wrap{position:relative; display:flex; justify-content:center}
+.device{
+  position:relative; display:block; width:100%; max-width:452px;
+  background:#FBFAF6; border:1px solid var(--line-strong); border-radius:14px;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 30px 60px -34px rgba(20,20,15,.4), 0 6px 18px -12px rgba(20,20,15,.22);
+  transform:rotate(-1.4deg); transition:transform .8s var(--ease), box-shadow .8s var(--ease);
+}
+.device:hover{transform:rotate(0deg) translateY(-4px); box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 40px 70px -34px rgba(20,20,15,.44), 0 8px 22px -14px rgba(20,20,15,.24)}
+.device-top{display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--paper-2); border-radius:13px 13px 0 0}
+.dots{display:flex; gap:4px}
+.dots i{width:6px; height:6px; border-radius:50%; background:var(--line-strong)}
+.device-url{
+  flex:1; text-align:center; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.08em; color:var(--muted);
+  background:var(--paper); border-radius:4px; padding:3px 8px;
+}
+.device-screen{padding:20px 20px 22px; border-radius:0 0 13px 13px; background:#FBFAF6}
+.mock-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px}
+.mock-logo{font-family:var(--font-mono); font-size:10px; letter-spacing:.22em}
+.mock-pill{font-family:var(--font-mono); font-size:8.5px; letter-spacing:.1em; background:var(--ink); color:var(--paper); padding:4px 8px; border-radius:2px}
+.mock-title{font-family:var(--font-display); font-size:1.5rem; line-height:1.1; letter-spacing:-.01em}
+.mock-sub{font-size:10.5px; color:var(--muted); margin-top:5px; letter-spacing:.02em}
+.mock-label{font-family:var(--font-mono); font-size:8px; letter-spacing:.16em; color:var(--muted); margin:18px 0 7px}
+.mock-days{display:flex; gap:5px; overflow:hidden}
+.mock-days span{flex:none; font-family:var(--font-mono); font-size:8.5px; letter-spacing:.04em; color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:5px 7px; white-space:nowrap}
+.mock-days span.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.mock-slots{display:grid; grid-template-columns:repeat(4,1fr); gap:5px}
+.mock-slots span{font-family:var(--font-mono); font-size:8.5px; text-align:center; border:1px solid var(--line); border-radius:3px; padding:6px 0; color:var(--body)}
+.mock-slots span.off{color:#BDB8A8; text-decoration:line-through; border-style:dashed}
+.mock-slots span.on{background:rgba(156,74,43,.1); border-color:var(--accent); color:var(--accent); font-weight:500}
+.mock-cta{margin-top:18px; text-align:center; background:var(--ink); color:var(--paper); border-radius:3px; padding:11px 0; font-family:var(--font-mono); font-size:9px; letter-spacing:.14em}
+.device-tag{
+  position:absolute; left:18px; bottom:-15px; background:var(--accent); color:#fff;
+  font-family:var(--font-mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+  padding:8px 12px; border-radius:2px; box-shadow:0 8px 18px -8px rgba(156,74,43,.7);
+}
+html[lang="ko"] .device-tag{font-family:var(--font-sans); font-weight:600; letter-spacing:.04em; font-size:.7rem}
+
+/* ticker ----------------------------------------------------- */
+.ticker{
+  position:relative; z-index:1;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:15px 0; overflow:hidden; background:rgba(236,232,221,.4);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.ticker-track{display:flex; width:max-content; animation:slide 46s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{
+  font-family:var(--font-mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--body);
+  display:flex; align-items:center; gap:26px; padding-right:26px; white-space:nowrap;
+}
+html[lang="ko"] .ticker-track span{font-family:var(--font-sans); font-weight:500; font-size:.76rem; letter-spacing:.02em}
+.ticker-track i{width:5px; height:5px; background:var(--accent); transform:rotate(45deg); flex:none; display:block}
+@keyframes slide{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){ .ticker-track{animation:none} }
+
+/* generic section -------------------------------------------- */
+section{position:relative; z-index:1; scroll-margin-top:84px}
+.sec{padding:clamp(72px,10vw,132px) 0}
+.sec-head{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(24px,4vw,64px); align-items:end; margin-bottom:clamp(40px,5vw,64px)}
+.sec-head h2{margin-top:20px}
+.sec-head .side{color:var(--body); font-weight:300; max-width:34em; line-height:1.7}
+html[lang="ko"] .sec-head .side{font-weight:400}
+
+/* showcase (dark) -------------------------------------------- */
+.showcase{background:var(--ink); color:var(--paper); padding:clamp(72px,10vw,132px) 0; overflow:hidden}
+.showcase .eyebrow{color:rgba(244,241,233,.62)}
+.showcase .eyebrow::before{background:rgba(244,241,233,.3)}
+.showcase .section-index{color:var(--accent-soft)}
+.showcase h2{margin:22px 0 0; max-width:15em}
+.showcase .side{color:rgba(244,241,233,.7); font-weight:300; line-height:1.75; max-width:34em; margin-top:24px}
+.showcase-grid{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(32px,5vw,64px); align-items:center}
+.feat-list{list-style:none; margin:44px 0 0; padding:0; border-top:1px solid rgba(244,241,233,.16)}
+.feat-list li{display:grid; grid-template-columns:42px 1fr; gap:14px; padding:18px 0; border-bottom:1px solid rgba(244,241,233,.16)}
+.feat-list .n{font-family:var(--font-mono); font-size:.66rem; letter-spacing:.12em; color:var(--accent-soft); padding-top:4px}
+.feat-list b{display:block; font-weight:500; font-size:.96rem; margin-bottom:3px}
+.feat-list p{font-size:.86rem; color:rgba(244,241,233,.62); line-height:1.6; font-weight:300}
+html[lang="ko"] .feat-list p{font-weight:400}
+
+.frame{
+  position:relative; border:1px solid rgba(244,241,233,.18); border-radius:10px; overflow:hidden;
+  background:#1B1B15; box-shadow:0 50px 90px -50px rgba(0,0,0,.9);
+}
+.frame-bar{display:flex; align-items:center; gap:10px; padding:11px 14px; background:#21211A; border-bottom:1px solid rgba(244,241,233,.12)}
+.frame-bar .dots i{background:rgba(244,241,233,.28)}
+.frame-url{flex:1; font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; color:rgba(244,241,233,.45); text-align:center}
+.frame-shot{display:block; position:relative; aspect-ratio:16/10.4; background:#F4F1E9; overflow:hidden}
+.frame-shot img{width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform 1.2s var(--ease)}
+.frame:hover .frame-shot img{transform:scale(1.02)}
+.frame-fallback{position:absolute; inset:0; display:grid; place-content:center; gap:10px; text-align:center; color:#14140F; background:
+  radial-gradient(circle at 70% 20%, rgba(156,74,43,.16), transparent 55%), #F4F1E9;}
+.frame-fallback b{font-family:var(--font-display); font-size:2rem; font-weight:400}
+.frame-caption{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px; flex-wrap:wrap}
+.frame-caption span{font-size:.76rem; color:rgba(244,241,233,.5)}
+
+/* services --------------------------------------------------- */
+.cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line)}
+.card{
+  border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:clamp(24px,2.6vw,34px); display:flex; flex-direction:column; gap:0;
+  background:transparent; transition:background .5s var(--ease);
+}
+.card:hover{background:rgba(255,255,255,.5)}
+.card .tier{display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); min-height:16px}
+.card .price{display:flex; align-items:baseline; gap:10px; margin-top:22px; flex-wrap:wrap}
+.card .price b{font-family:var(--font-display); font-weight:400; font-size:clamp(1.9rem,2.7vw,2.5rem); letter-spacing:-.02em; line-height:1}
+html[lang="ko"] .card .price b{font-family:var(--font-sans); font-weight:700; font-size:1.9rem; letter-spacing:-.03em}
+.card .price em{font-style:normal; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; color:var(--muted)}
+html[lang="ko"] .card .price em{font-family:var(--font-sans); font-weight:500; font-size:.8rem}
+.card h3{font-family:var(--font-display); font-weight:400; font-size:1.62rem; letter-spacing:-.01em; line-height:1.15; margin-top:14px}
+html[lang="ko"] .card h3{font-family:var(--font-sans); font-weight:600; font-size:1.2rem; letter-spacing:-.02em}
+.card .tagline{font-size:.9rem; color:var(--body); margin-top:8px; font-weight:300; min-height:3.2em}
+html[lang="ko"] .card .tagline{font-weight:400}
+.card ul{list-style:none; margin:22px 0 0; padding:0; display:flex; flex-direction:column; gap:9px}
+.card ul li{position:relative; padding-left:16px; font-size:.83rem; color:var(--body); line-height:1.5}
+.card ul li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:1px; background:var(--line-strong)}
+.card .meta{margin-top:auto; padding-top:24px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.card .meta span{font-family:var(--font-mono); font-size:.62rem; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+html[lang="ko"] .card .meta span{font-family:var(--font-sans); font-weight:500; font-size:.72rem; letter-spacing:0; text-transform:none}
+.card--feature{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.card--feature:hover{background:var(--ink-2)}
+.card--feature .tagline,.card--feature ul li{color:rgba(244,241,233,.72)}
+.card--feature .tier,.card--feature .price em,.card--feature .meta span{color:rgba(244,241,233,.55)}
+.card--feature ul li::before{background:rgba(244,241,233,.35)}
+.badge{font-family:var(--font-mono); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; border:1px solid var(--accent); color:var(--accent); padding:3px 7px; border-radius:2px; white-space:nowrap}
+.card--feature .badge{border-color:var(--accent-soft); color:var(--accent-soft)}
+html[lang="ko"] .badge{font-family:var(--font-sans); font-weight:600; letter-spacing:.02em; font-size:.66rem; text-transform:none}
+.fine{margin-top:24px; font-size:.8rem; color:var(--muted); max-width:60em; line-height:1.7}
+
+/* process ---------------------------------------------------- */
+.process{background:var(--paper-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border-top:1px solid var(--line-strong)}
+.step{padding:26px 24px 8px 0; border-right:1px solid var(--line); position:relative}
+.step:last-child{border-right:0}
+.step .num{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.14em; color:var(--accent)}
+.step h3{margin-top:34px; font-family:var(--font-display); font-weight:400; font-size:1.5rem; letter-spacing:-.01em}
+html[lang="ko"] .step h3{font-family:var(--font-sans); font-weight:600; font-size:1.08rem}
+.step p{margin-top:10px; font-size:.85rem; color:var(--body); line-height:1.65; max-width:22em}
+.step .when{margin-top:20px; font-family:var(--font-mono); font-size:.62rem; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+html[lang="ko"] .step .when{font-family:var(--font-sans); font-weight:500; font-size:.72rem; letter-spacing:0; text-transform:none}
+.step::after{content:""; position:absolute; top:30px; right:-4px; width:7px; height:7px; background:var(--paper-2); border:1px solid var(--line-strong); border-radius:50%; transform:rotate(45deg)}
+.step:last-child::after{display:none}
+
+/* ethos ------------------------------------------------------ */
+.ethos .quote{
+  font-family:var(--font-display); font-weight:400; font-size:clamp(1.7rem,3.4vw,2.9rem);
+  line-height:1.14; letter-spacing:-.015em; max-width:22em; margin:0;
+}
+html[lang="ko"] .ethos .quote{font-family:var(--font-sans); font-weight:600; font-size:clamp(1.45rem,2.5vw,2.1rem); line-height:1.4; letter-spacing:-.03em}
+.ethos .quote em{font-style:italic; color:var(--accent)}
+html[lang="ko"] .ethos .quote em{font-style:normal}
+.ethos-grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(32px,5vw,72px); align-items:start}
+.ethos-points{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0}
+.ethos-points li{border-top:1px solid var(--line); padding:20px 0}
+.ethos-points li:last-child{border-bottom:1px solid var(--line)}
+.ethos-points b{display:block; font-size:.95rem; font-weight:500; margin-bottom:5px}
+.ethos-points p{font-size:.86rem; color:var(--body); line-height:1.65; font-weight:300}
+html[lang="ko"] .ethos-points p{font-weight:400}
+.seal{
+  display:flex; flex-direction:column; gap:14px; align-items:flex-start;
+  border:1px solid var(--line-strong); padding:26px; background:rgba(255,255,255,.4);
+}
+.seal svg{width:52px; height:52px; color:var(--accent)}
+.seal p{font-size:.8rem; color:var(--muted); line-height:1.7}
+
+/* contact ---------------------------------------------------- */
+.contact{background:var(--ink); color:var(--paper); padding:clamp(72px,9vw,120px) 0}
+.contact .eyebrow{color:rgba(244,241,233,.6)}
+.contact .eyebrow::before{background:rgba(244,241,233,.3)}
+.contact-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(36px,5vw,72px); align-items:start; margin-top:8px}
+.contact h2{max-width:13em}
+.contact .side{color:rgba(244,241,233,.68); font-weight:300; line-height:1.75; margin-top:22px; max-width:28em}
+html[lang="ko"] .contact .side{font-weight:400}
+.contact-meta{list-style:none; margin:40px 0 0; padding:0; display:flex; flex-direction:column; gap:0; max-width:26em}
+.contact-meta li{display:flex; flex-direction:column; gap:3px; padding:16px 0; border-top:1px solid rgba(244,241,233,.16)}
+.contact-meta li:last-child{border-bottom:1px solid rgba(244,241,233,.16)}
+.contact-meta .k{font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,241,233,.42); font-family:var(--font-mono)}
+html[lang="ko"] .contact-meta .k{font-family:var(--font-sans); font-weight:600; letter-spacing:.02em; font-size:.74rem; text-transform:none}
+.contact-meta .v{font-size:.98rem}
+.contact-meta a.v:hover{color:var(--accent-soft)}
+
+.form{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.field{display:flex; flex-direction:column; gap:7px}
+.field--full{grid-column:1/-1}
+.field label{font-size:.68rem; letter-spacing:.13em; text-transform:uppercase; color:rgba(244,241,233,.48); font-family:var(--font-mono)}
+html[lang="ko"] .field label{font-family:var(--font-sans); font-weight:600; font-size:.74rem; letter-spacing:.02em; text-transform:none}
+.field input,.field select,.field textarea{
+  width:100%; background:transparent; color:var(--paper);
+  border:0; border-bottom:1px solid rgba(244,241,233,.24); border-radius:0;
+  padding:11px 0; font-family:var(--font-sans); font-size:.92rem;
+  transition:border-color .35s var(--ease);
+}
+.field textarea{resize:vertical; min-height:96px; line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:rgba(244,241,233,.3)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none; border-bottom-color:var(--accent-soft)}
+.field select{appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23F4F1E9' opacity='.5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 2px center}
+.field select option{background:#1D1D17; color:#F4F1E9}
+.form-foot{grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:10px}
+.btn--light{background:var(--paper); color:var(--ink); border-color:var(--paper)}
+.btn--light:hover{background:var(--accent); border-color:var(--accent); color:#fff}
+.form-note{font-size:.73rem; color:rgba(244,241,233,.4); line-height:1.6}
+.form-status{grid-column:1/-1; font-size:.82rem; color:var(--accent-soft); min-height:1.2em; margin-top:2px}
+.form-status.err{color:#E08A6C}
+
+/* footer ----------------------------------------------------- */
+.footer{padding:clamp(44px,5vw,64px) 0 34px; border-top:1px solid var(--line); background:var(--paper)}
+.foot-top{display:grid; grid-template-columns:1.4fr .8fr .8fr; gap:32px}
+.foot-brand{display:flex; flex-direction:column; gap:14px; max-width:24em}
+.foot-brand .brand{gap:10px}
+.foot-brand p{font-size:.84rem; color:var(--body); line-height:1.7; max-width:22em}
+.foot-col h4{font-family:var(--font-mono); font-size:.63rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; font-weight:400}
+html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font-size:.74rem; letter-spacing:.02em; text-transform:none}
+.foot-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
+.foot-col a{font-size:.85rem; color:var(--body); transition:color .3s}
+.foot-col a:hover{color:var(--accent)}
+.foot-bottom{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:clamp(36px,5vw,56px); padding-top:20px; border-top:1px solid var(--line)}
+.foot-bottom p,.foot-bottom span{font-size:.72rem; color:var(--muted); letter-spacing:.02em}
+
+/* reveal ----------------------------------------------------- */
+.reveal{opacity:0; transform:translateY(22px); transition:opacity .95s var(--ease), transform .95s var(--ease)}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none} }
+
+/* responsive ------------------------------------------------- */
+@media (max-width:1080px){
+  .nav{display:none}
+  .head-cta{display:none}
+  .burger{display:flex}
+  .hero-grid{grid-template-columns:1fr; gap:56px}
+  .device{max-width:400px}
+  .showcase-grid{grid-template-columns:1fr; gap:44px}
+  .sec-head{grid-template-columns:1fr; gap:18px; align-items:start}
+  .cards{grid-template-columns:1fr}
+  .card .tagline{min-height:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--line)}
+  .step::after{display:none}
+  .ethos-grid{grid-template-columns:1fr; gap:36px}
+  .contact-grid{grid-template-columns:1fr; gap:44px}
+  .foot-top{grid-template-columns:1fr 1fr; gap:28px}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .eyebrow{font-size:.6rem; letter-spacing:.1em; gap:9px}
+  .eyebrow::before{width:16px}
+  .head-inner{height:68px}
+  .hero{padding-top:104px}
+  .hero-stats{grid-template-columns:1fr; border-top:1px solid var(--line)}
+  .hero-stats li{padding:13px 0}
+  .hero-stats li + li{border-left:0; border-top:1px solid var(--line); padding-left:0}
+  .hero-stats b{font-size:1.3rem}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0; border-bottom:1px solid var(--line); padding-bottom:24px}
+  .step:last-child{border-bottom:0}
+  .form{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .frame-shot{aspect-ratio:4/3.4}
+  .sec-head h2{font-size:clamp(1.9rem,7vw,2.4rem)}
+}
+@media (max-width:380px){
+  .device-screen{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header" id="site-header">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Northfold Studio — home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#14140F"/><path d="M16 6l7 10-7 10-7-10z" fill="#F4F1E9"/><path d="M16 11.6l3.1 4.4-3.1 4.4-3.1-4.4z" fill="#9C4A2B"/></svg>
+      <span class="brand-name">Northfold</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="kr" aria-pressed="false">KR</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      </div>
+      <a class="btn btn--ink head-cta" href="#contact"><span data-i18n="nav.cta">Start a project</span></a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <a href="#work" data-i18n="nav.work">Work</a>
+  <a href="#services" data-i18n="nav.services">Services</a>
+  <a href="#process" data-i18n="nav.process">Process</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+  <div class="mm-lang">
+    <button class="btn btn--ghost" type="button" data-lang="kr">한국어</button>
+    <button class="btn btn--ghost" type="button" data-lang="en">English</button>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- 00 · HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow mono reveal" data-i18n="hero.eyebrow">Independent studio · New York / Seoul</p>
+        <h1 class="display reveal" style="transition-delay:.06s">
+          <span data-i18n="hero.h1a">Websites and AI systems,</span><br>
+          <span data-i18n="hero.h1b">made by the person</span><br>
+          <em class="h1-em" data-i18n="hero.h1c">you actually talk to.</em>
+        </h1>
+        <p class="lede reveal" style="transition-delay:.12s" data-i18n="hero.lede">Northfold is a one-person web and AI studio for ambitious small businesses. High-conversion websites, booking systems and AI workflows — designed, built and maintained by the same person who answers your email.</p>
+        <div class="hero-cta reveal" style="transition-delay:.18s">
+          <a class="btn btn--ink" href="demo-studio-os.html"><span data-i18n="hero.cta1">Open the live demo</span><span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#services"><span data-i18n="hero.cta2">What it costs</span></a>
+        </div>
+        <ul class="hero-stats reveal" style="transition-delay:.24s">
+          <li><b data-i18n="hero.stat1v">1</b><span data-i18n="hero.stat1">person, from plan to launch</span></li>
+          <li><b data-i18n="hero.stat2v">4–6</b><span data-i18n="hero.stat2">weeks to go live</span></li>
+          <li><b data-i18n="hero.stat3v">3</b><span data-i18n="hero.stat3">projects per quarter</span></li>
+        </ul>
+      </div>
+
+      <div class="device-wrap reveal" style="transition-delay:.2s">
+        <a class="device" href="demo-studio-os.html" aria-label="Open the Studio OS live demo">
+          <div class="device-top">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="device-url">northfold.studio/demo</span>
+          </div>
+          <div class="device-screen">
+            <div class="mock-head">
+              <span class="mock-logo">MORROW</span>
+              <span class="mock-pill">BOOK</span>
+            </div>
+            <p class="mock-title">Reformer Foundations</p>
+            <p class="mock-sub">55 min · June Park · $45</p>
+            <p class="mock-label">SELECT A DAY</p>
+            <div class="mock-days">
+              <span>Tue 16</span><span class="on">Wed 17</span><span>Thu 18</span><span>Fri 19</span><span>Sat 20</span>
+            </div>
+            <p class="mock-label">AVAILABLE TIMES</p>
+            <div class="mock-slots">
+              <span>07:00</span><span>08:00</span><span class="off">09:00</span><span class="on">10:00</span>
+              <span>11:00</span><span class="off">12:00</span><span>17:00</span><span>18:00</span>
+            </div>
+            <div class="mock-cta">CONFIRM · $45</div>
+          </div>
+          <span class="device-tag" data-i18n="hero.tag">Live demo →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track">
+      <span><i></i><span data-i18n="tick1">Conversion websites</span><i></i><span data-i18n="tick2">AI workflow automation</span><i></i><span data-i18n="tick3">Booking &amp; CRM</span><i></i><span data-i18n="tick4">Design systems</span><i></i><span data-i18n="tick5">Headless CMS</span><i></i><span data-i18n="tick6">Speed &amp; SEO</span><i></i><span data-i18n="tick7">Payment flows</span><i></i><span data-i18n="tick8">Operator dashboards</span><i></i></span>
+    </div>
+  </div>
+
+  <!-- 01 · WORK / LIVE DEMO -->
+  <section class="showcase" id="work">
+    <div class="wrap">
+      <div class="showcase-grid">
+        <div>
+          <p class="eyebrow mono reveal"><span class="section-index">01</span> <span data-i18n="work.eyebrow">Selected system</span></p>
+          <h2 class="display reveal" style="transition-delay:.05s" data-i18n="work.h2">Booking, onboarding and front desk in a single flow.</h2>
+          <p class="side reveal" style="transition-delay:.1s" data-i18n="work.body">This is a live, fully interactive demo of the kind of system I build — not a video, not a mockup. Clients pick a session, get matched to an instructor and arrive already briefed. The studio sees the schedule, the revenue and a front desk that answers before anyone picks up the phone.</p>
+
+          <ul class="feat-list reveal" style="transition-delay:.14s">
+            <li><span class="n">01</span><div><b data-i18n="work.f1t">Real-time availability</b><p data-i18n="work.f1b">Slots hold the moment they are chosen. No double bookings, no phone tag.</p></div></li>
+            <li><span class="n">02</span><div><b data-i18n="work.f2t">Guided onboarding</b><p data-i18n="work.f2b">Intake questions branch by experience, so the first session starts on time.</p></div></li>
+            <li><span class="n">03</span><div><b data-i18n="work.f3t">Automatic quotes</b><p data-i18n="work.f3b">Packages, intro offers and deposits calculated before checkout.</p></div></li>
+            <li><span class="n">04</span><div><b data-i18n="work.f4t">Operator dashboard</b><p data-i18n="work.f4b">Occupancy, revenue and follow-ups on one screen, with an AI front desk.</p></div></li>
+          </ul>
+        </div>
+
+        <div class="reveal" style="transition-delay:.1s">
+          <a class="frame" href="demo-studio-os.html" aria-label="Open the full Studio OS demo">
+            <div class="frame-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="frame-url">northfold.studio/demo-studio-os</span>
+              <span class="dots" aria-hidden="true"><i></i></span>
+            </div>
+            <div class="frame-shot">
+              <div class="frame-fallback" aria-hidden="true">
+                <b>Studio OS</b>
+                <span class="mono" style="letter-spacing:.18em; color:#7A7566">Live interactive demo</span>
+              </div>
+              <img id="frame-img" alt="Studio OS demo — booking flow and operator dashboard" loading="lazy" />
+            </div>
+          </a>
+          <div class="frame-caption">
+            <span data-i18n="work.caption">Morrow Studio (fictional pilates studio) · everything is clickable</span>
+            <a class="link" href="demo-studio-os.html" style="color:#F4F1E9"><span data-i18n="work.cta">Open full demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · SERVICES -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono reveal"><span class="section-index">02</span> <span data-i18n="svc.eyebrow">Engagements</span></p>
+          <h2 class="display reveal" style="transition-delay:.05s" data-i18n="svc.h2">Three ways to work together.</h2>
+        </div>
+        <p class="side reveal" style="transition-delay:.1s" data-i18n="svc.side">Fixed scope, fixed price, no hourly surprises. Almost everything is built by me — so the margin goes into the work, not into an org chart.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="tier"><span class="mono" data-i18n="svc.s1.eyebrow">Signature</span></div>
+          <div class="price"><b>$2,200</b><em data-i18n="svc.s1.note">₩2.8M · fixed</em></div>
+          <h3 data-i18n="svc.s1.title">Signature Web System</h3>
+          <p class="tagline" data-i18n="svc.s1.line">A site that sells while you sleep.</p>
+          <ul>
+            <li data-i18n="svc.s1.f1">Positioning, copy and sitemap</li>
+            <li data-i18n="svc.s1.f2">Custom design — no templates</li>
+            <li data-i18n="svc.s1.f3">Editor-friendly CMS and blog</li>
+            <li data-i18n="svc.s1.f4">Speed, SEO and analytics set up</li>
+            <li data-i18n="svc.s1.f5">Two weeks of post-launch edits</li>
+          </ul>
+          <div class="meta"><span data-i18n="svc.s1.meta">2–3 weeks · one revision round</span></div>
+        </article>
+
+        <article class="card card--feature reveal" style="transition-delay:.06s">
+          <div class="tier"><span class="mono" data-i18n="svc.s2.eyebrow">Most requested</span><span class="badge" data-i18n="svc.s2.badge">Booking + AI</span></div>
+          <div class="price"><b>$3,000</b><em data-i18n="svc.s2.note">₩3.8M · fixed</em></div>
+          <h3 data-i18n="svc.s2.title">AI Workflow &amp; Booking OS</h3>
+          <p class="tagline" data-i18n="svc.s2.line">A front desk that never sleeps.</p>
+          <ul>
+            <li data-i18n="svc.s2.f1">Booking, deposits and reminders</li>
+            <li data-i18n="svc.s2.f2">Branching intake and onboarding</li>
+            <li data-i18n="svc.s2.f3">AI replies for enquiries and follow-ups</li>
+            <li data-i18n="svc.s2.f4">Operator dashboard with real numbers</li>
+            <li data-i18n="svc.s2.f5">Calendar, email, Sheets or Notion</li>
+          </ul>
+          <div class="meta"><span data-i18n="svc.s2.meta">4–6 weeks · built on your stack</span></div>
+        </article>
+
+        <article class="card reveal" style="transition-delay:.12s">
+          <div class="tier"><span class="mono" data-i18n="svc.s3.eyebrow">Ongoing</span></div>
+          <div class="price"><b data-i18n="svc.s3.price">from $1,200</b><em data-i18n="svc.s3.note">₩1.5M / month</em></div>
+          <h3 data-i18n="svc.s3.title">Monthly Retainer</h3>
+          <p class="tagline" data-i18n="svc.s3.line">Keep shipping after launch.</p>
+          <ul>
+            <li data-i18n="svc.s3.f1">20 hours of design and development</li>
+            <li data-i18n="svc.s3.f2">Replies within one business day</li>
+            <li data-i18n="svc.s3.f3">Monthly conversion and speed review</li>
+            <li data-i18n="svc.s3.f4">New pages, campaigns, automations</li>
+            <li data-i18n="svc.s3.f5">Cancel with 30 days' notice</li>
+          </ul>
+          <div class="meta"><span data-i18n="svc.s3.meta">Rolling · three-month start</span></div>
+        </article>
+      </div>
+      <p class="fine reveal" data-i18n="svc.fine">50% to start, 50% at launch. If the scope changes, you get a written change order before anything is built. Prices in USD; Korean won is an approximate guide.</p>
+    </div>
+  </section>
+
+  <!-- 03 · PROCESS -->
+  <section class="sec process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono reveal"><span class="section-index">03</span> <span data-i18n="proc.eyebrow">Process</span></p>
+          <h2 class="display reveal" style="transition-delay:.05s" data-i18n="proc.h2">Four steps, six weeks.</h2>
+        </div>
+        <p class="side reveal" style="transition-delay:.1s" data-i18n="proc.side">One conversation per stage, one decision-maker on each side. You always know what is being built this week and what it will look like when it ships.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <p class="num">01</p>
+          <h3 data-i18n="proc.p1.t">Diagnose</h3>
+          <p data-i18n="proc.p1.b">A 60-minute call, a look at your funnel and your operations, then a written scope and quote.</p>
+          <p class="when" data-i18n="proc.p1.w">Days 1–3</p>
+        </article>
+        <article class="step reveal" style="transition-delay:.06s">
+          <p class="num">02</p>
+          <h3 data-i18n="proc.p2.t">Design</h3>
+          <p data-i18n="proc.p2.b">Wireframes to art direction. One polished direction, reviewed live, not a deck of options.</p>
+          <p class="when" data-i18n="proc.p2.w">Week 1</p>
+        </article>
+        <article class="step reveal" style="transition-delay:.12s">
+          <p class="num">03</p>
+          <h3 data-i18n="proc.p3.t">Build</h3>
+          <p data-i18n="proc.p3.b">Production code, CMS and AI workflows. The staging link is updated every day you can look at.</p>
+          <p class="when" data-i18n="proc.p3.w">Weeks 2–4</p>
+        </article>
+        <article class="step reveal" style="transition-delay:.18s">
+          <p class="num">04</p>
+          <h3 data-i18n="proc.p4.t">Launch &amp; handover</h3>
+          <p data-i18n="proc.p4.b">Domain, analytics, a training video and the keys. I stay responsible for 30 days after launch.</p>
+          <p class="when" data-i18n="proc.p4.w">Weeks 5–6</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ethos -->
+  <section class="sec ethos">
+    <div class="wrap ethos-grid">
+      <div>
+        <p class="eyebrow mono reveal" data-i18n="ethos.eyebrow">Why one person</p>
+        <p class="quote reveal" style="transition-delay:.06s; margin-top:26px" data-i18n-html="ethos.quote">You are not hiring a team. You are hiring <em>the person who does the work.</em></p>
+        <ul class="ethos-points reveal" style="transition-delay:.12s; margin-top:40px">
+          <li><b data-i18n="ethos.p1t">Fewer meetings, faster decisions</b><p data-i18n="ethos.p1b">Approve one design, not three committees. Most feedback loops close the same day.</p></li>
+          <li><b data-i18n="ethos.p2t">Accountability without translation</b><p data-i18n="ethos.p2b">The person who designed it builds it — and answers the message when something breaks.</p></li>
+          <li><b data-i18n="ethos.p3t">Senior work at studio rates</b><p data-i18n="ethos.p3b">No junior handoffs, no agency overhead. You pay for the work, not the org chart.</p></li>
+        </ul>
+      </div>
+      <aside class="seal reveal" style="transition-delay:.1s">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="32" cy="32" r="24"/><path d="M32 12l6 20-6 20-6-20z"/><path d="M12 32h40" stroke-dasharray="2 4"/>
+        </svg>
+        <p class="mono" style="letter-spacing:.2em; color:var(--ink)">Northfold</p>
+        <p data-i18n="ethos.seal">A studio of one, on purpose. Small enough to care about the details, senior enough to ship them. New York / Seoul, working worldwide.</p>
+        <a class="link" href="#contact" style="margin-top:6px"><span data-i18n="ethos.cta">Work with me</span> <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 04 · CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow mono reveal"><span class="section-index" style="color:var(--accent-soft)">04</span> <span data-i18n="contact.eyebrow">Contact</span></p>
+      <div class="contact-grid">
+        <div>
+          <h2 class="display reveal" style="transition-delay:.05s" data-i18n="contact.h2">Tell me what's slowing the business down.</h2>
+          <p class="side reveal" style="transition-delay:.1s" data-i18n="contact.side">A few lines is enough. You'll get an honest reply within one business day — including whether I'm the right person for it.</p>
+          <ul class="contact-meta reveal" style="transition-delay:.16s">
+            <li><span class="k" data-i18n="contact.k1">Email</span><a class="v" href="mailto:hello@northfold.studio">hello@northfold.studio</a></li>
+            <li><span class="k" data-i18n="contact.k2">Based in</span><span class="v" data-i18n="contact.v2">New York · Seoul · remote worldwide</span></li>
+            <li><span class="k" data-i18n="contact.k3">Next opening</span><span class="v" data-i18n="contact.v3">January 2026 — two project slots</span></li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="enquiry-form" style="transition-delay:.12s" novalidate>
+          <div class="field"><label for="f-name" data-i18n="form.name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Park" data-i18n-placeholder="form.ph.name" required></div>
+          <div class="field"><label for="f-email" data-i18n="form.email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" data-i18n-placeholder="form.ph.email" required></div>
+          <div class="field"><label for="f-company" data-i18n="form.company">Company (optional)</label><input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Morrow Studio" data-i18n-placeholder="form.ph.company"></div>
+          <div class="field"><label for="f-budget" data-i18n="form.budget">Budget</label>
+            <select id="f-budget" name="budget">
+              <option value="$2,000 – $3,000" data-i18n="form.b1">$2,000 – $3,000</option>
+              <option value="$3,000 – $6,000" data-i18n="form.b2">$3,000 – $6,000</option>
+              <option value="Monthly retainer" data-i18n="form.b3">Monthly retainer</option>
+              <option value="Not sure yet" data-i18n="form.b4">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field field--full"><label for="f-msg" data-i18n="form.message">What are you trying to build?</label><textarea id="f-msg" name="message" placeholder="How the studio runs today, and where the hours disappear." data-i18n-placeholder="form.ph.msg" required></textarea></div>
+          <div class="form-foot">
+            <button class="btn btn--light" type="submit"><span data-i18n="form.send">Send enquiry</span><span class="arw" aria-hidden="true">→</span></button>
+            <p class="form-note" data-i18n="form.note">Opens your mail app. Nothing is stored on this site.</p>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Northfold Studio">
+          <svg viewBox="0 0 32 32" aria-hidden="true" style="width:22px;height:22px"><rect width="32" height="32" fill="#14140F"/><path d="M16 6l7 10-7 10-7-10z" fill="#F4F1E9"/></svg>
+          <span class="brand-name">Northfold</span>
+        </a>
+        <p data-i18n="foot.line">Independent web &amp; AI studio. Websites, booking systems and workflows for small businesses that need to look — and work — bigger than they are.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.h1">Studio</h4>
+        <ul>
+          <li><a href="#work" data-i18n="nav.work">Work</a></li>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#process" data-i18n="nav.process">Process</a></li>
+          <li><a href="demo-studio-os.html" data-i18n="foot.demo">Live demo</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.h2">Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@northfold.studio">hello@northfold.studio</a></li>
+          <li><a href="#contact" data-i18n="nav.cta">Start a project</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> Northfold Studio</p>
+      <span data-i18n="foot.built">Built by one person, on purpose.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------------------------------------------------
+     Language
+  --------------------------------------------------------- */
+  var I18N = {
+    en: {
+      "nav.work":"Work","nav.services":"Services","nav.process":"Process","nav.contact":"Contact","nav.cta":"Start a project",
+      "hero.eyebrow":"Independent studio · New York / Seoul",
+      "hero.h1a":"Websites and AI systems,","hero.h1b":"made by the person","hero.h1c":"you actually talk to.",
+      "hero.lede":"Northfold is a one-person web and AI studio for ambitious small businesses. High-conversion websites, booking systems and AI workflows — designed, built and maintained by the same person who answers your email.",
+      "hero.cta1":"Open the live demo","hero.cta2":"What it costs",
+      "hero.stat1":"person, from plan to launch","hero.stat2":"weeks to go live","hero.stat3":"projects per quarter","hero.tag":"Live demo →",
+      "hero.stat1v":"1","hero.stat2v":"4–6","hero.stat3v":"3",
+      "tick1":"Conversion websites","tick2":"AI workflow automation","tick3":"Booking & CRM","tick4":"Design systems","tick5":"Headless CMS","tick6":"Speed & SEO","tick7":"Payment flows","tick8":"Operator dashboards",
+      "work.eyebrow":"Selected system","work.h2":"Booking, onboarding and front desk in a single flow.",
+      "work.body":"This is a live, fully interactive demo of the kind of system I build — not a video, not a mockup. Clients pick a session, get matched to an instructor and arrive already briefed. The studio sees the schedule, the revenue and a front desk that answers before anyone picks up the phone.",
+      "work.f1t":"Real-time availability","work.f1b":"Slots hold the moment they are chosen. No double bookings, no phone tag.",
+      "work.f2t":"Guided onboarding","work.f2b":"Intake questions branch by experience, so the first session starts on time.",
+      "work.f3t":"Automatic quotes","work.f3b":"Packages, intro offers and deposits calculated before checkout.",
+      "work.f4t":"Operator dashboard","work.f4b":"Occupancy, revenue and follow-ups on one screen, with an AI front desk.",
+      "work.caption":"Morrow Studio (fictional pilates studio) · everything is clickable","work.cta":"Open full demo",
+      "svc.eyebrow":"Engagements","svc.h2":"Three ways to work together.",
+      "svc.side":"Fixed scope, fixed price, no hourly surprises. Almost everything is built by me — so the margin goes into the work, not into an org chart.",
+      "svc.s1.eyebrow":"Signature","svc.s1.note":"₩2.8M · fixed","svc.s1.title":"Signature Web System","svc.s1.line":"A site that sells while you sleep.",
+      "svc.s1.f1":"Positioning, copy and sitemap","svc.s1.f2":"Custom design — no templates","svc.s1.f3":"Editor-friendly CMS and blog","svc.s1.f4":"Speed, SEO and analytics set up","svc.s1.f5":"Two weeks of post-launch edits","svc.s1.meta":"2–3 weeks · one revision round",
+      "svc.s2.eyebrow":"Most requested","svc.s2.badge":"Booking + AI","svc.s2.note":"₩3.8M · fixed","svc.s2.title":"AI Workflow & Booking OS","svc.s2.line":"A front desk that never sleeps.",
+      "svc.s2.f1":"Booking, deposits and reminders","svc.s2.f2":"Branching intake and onboarding","svc.s2.f3":"AI replies for enquiries and follow-ups","svc.s2.f4":"Operator dashboard with real numbers","svc.s2.f5":"Calendar, email, Sheets or Notion","svc.s2.meta":"4–6 weeks · built on your stack",
+      "svc.s3.eyebrow":"Ongoing","svc.s3.price":"from $1,200","svc.s3.note":"₩1.5M / month","svc.s3.title":"Monthly Retainer","svc.s3.line":"Keep shipping after launch.",
+      "svc.s3.f1":"20 hours of design and development","svc.s3.f2":"Replies within one business day","svc.s3.f3":"Monthly conversion and speed review","svc.s3.f4":"New pages, campaigns, automations","svc.s3.f5":"Cancel with 30 days' notice","svc.s3.meta":"Rolling · three-month start",
+      "svc.fine":"50% to start, 50% at launch. If the scope changes, you get a written change order before anything is built. Prices in USD; Korean won is an approximate guide.",
+      "proc.eyebrow":"Process","proc.h2":"Four steps, six weeks.",
+      "proc.side":"One conversation per stage, one decision-maker on each side. You always know what is being built this week and what it will look like when it ships.",
+      "proc.p1.t":"Diagnose","proc.p1.b":"A 60-minute call, a look at your funnel and your operations, then a written scope and quote.","proc.p1.w":"Days 1–3",
+      "proc.p2.t":"Design","proc.p2.b":"Wireframes to art direction. One polished direction, reviewed live, not a deck of options.","proc.p2.w":"Week 1",
+      "proc.p3.t":"Build","proc.p3.b":"Production code, CMS and AI workflows. The staging link is updated every day you can look at.","proc.p3.w":"Weeks 2–4",
+      "proc.p4.t":"Launch & handover","proc.p4.b":"Domain, analytics, a training video and the keys. I stay responsible for 30 days after launch.","proc.p4.w":"Weeks 5–6",
+      "ethos.eyebrow":"Why one person",
+      "ethos.quote":"You are not hiring a team. You are hiring <em>the person who does the work.</em>",
+      "ethos.p1t":"Fewer meetings, faster decisions","ethos.p1b":"Approve one design, not three committees. Most feedback loops close the same day.",
+      "ethos.p2t":"Accountability without translation","ethos.p2b":"The person who designed it builds it — and answers the message when something breaks.",
+      "ethos.p3t":"Senior work at studio rates","ethos.p3b":"No junior handoffs, no agency overhead. You pay for the work, not the org chart.",
+      "ethos.seal":"A studio of one, on purpose. Small enough to care about the details, senior enough to ship them. New York / Seoul, working worldwide.","ethos.cta":"Work with me",
+      "contact.eyebrow":"Contact","contact.h2":"Tell me what's slowing the business down.",
+      "contact.side":"A few lines is enough. You'll get an honest reply within one business day — including whether I'm the right person for it.",
+      "contact.k1":"Email","contact.k2":"Based in","contact.v2":"New York · Seoul · remote worldwide","contact.k3":"Next opening","contact.v3":"January 2026 — two project slots",
+      "form.name":"Name","form.email":"Email","form.company":"Company (optional)","form.budget":"Budget",
+      "form.b1":"$2,000 – $3,000","form.b2":"$3,000 – $6,000","form.b3":"Monthly retainer","form.b4":"Not sure yet",
+      "form.message":"What are you trying to build?","form.send":"Send enquiry","form.note":"Opens your mail app. Nothing is stored on this site.",
+      "form.ph.name":"Jane Park","form.ph.email":"jane@company.com","form.ph.company":"Morrow Studio","form.ph.msg":"How the studio runs today, and where the hours disappear.",
+      "form.err.name":"Please add your name.","form.err.email":"That email doesn't look right.","form.err.msg":"A sentence or two about the project, please.",
+      "form.ok":"Opening your mail app — if nothing happens, write to hello@northfold.studio.",
+      "foot.line":"Independent web & AI studio. Websites, booking systems and workflows for small businesses that need to look — and work — bigger than they are.",
+      "foot.h1":"Studio","foot.h2":"Contact","foot.demo":"Live demo","foot.built":"Built by one person, on purpose."
+    },
+    kr: {
+      "nav.work":"작업","nav.services":"서비스","nav.process":"프로세스","nav.contact":"문의","nav.cta":"프로젝트 문의",
+      "hero.eyebrow":"1인 스튜디오 · 뉴욕 / 서울",
+      "hero.h1a":"웹사이트와 AI 시스템,","hero.h1b":"결국 그 사람이","hero.h1c":"직접 만듭니다.",
+      "hero.lede":"노스폴드는 작은 비즈니스를 위한 1인 웹·AI 스튜디오입니다. 전환을 끌어올리는 웹사이트, 예약 시스템, AI 업무 흐름을 기획부터 오픈까지 한 사람이 만들고 관리합니다. 메일을 보내면 그 사람이 답장합니다.",
+      "hero.cta1":"라이브 데모 열기","hero.cta2":"가격 보기",
+      "hero.stat1":"기획부터 오픈까지 혼자","hero.stat2":"오픈까지 평균","hero.stat3":"분기당 프로젝트","hero.tag":"라이브 데모 →",
+      "hero.stat1v":"1명","hero.stat2v":"4–6주","hero.stat3v":"3건",
+      "tick1":"고전환 웹사이트","tick2":"AI 업무 자동화","tick3":"예약 · CRM","tick4":"디자인 시스템","tick5":"헤드리스 CMS","tick6":"속도 · SEO","tick7":"결제 흐름","tick8":"운영 대시보드",
+      "work.eyebrow":"셀렉티드 시스템","work.h2":"예약, 온보딩, 프런트 데스크를 하나의 흐름으로.",
+      "work.body":"제가 만드는 시스템이 실제로 어떻게 움직이는지 보여드리는 라이브 데모입니다. 영상도, 목업도 아닙니다. 고객은 수업을 고르고 강사를 배정받아, 첫 방문 전에 필요한 안내까지 받습니다. 스튜디오는 스케줄과 매출, 그리고 전화를 받기 전에 먼저 답하는 프런트 데스크를 한 화면에서 봅니다.",
+      "work.f1t":"실시간 잔여 자리","work.f1b":"고르는 순간 자리가 잡힙니다. 중복 예약도, 전화 왕복도 없습니다.",
+      "work.f2t":"맞춤 온보딩","work.f2b":"경험 수준에 따라 질문이 달라져, 첫 수업이 늦게 시작되지 않습니다.",
+      "work.f3t":"자동 견적","work.f3b":"패키지, 첫 방문 할인, 예약금까지 결제 전에 계산됩니다.",
+      "work.f4t":"운영 대시보드","work.f4b":"가동률과 매출, 후속 응대를 한 화면에서. AI 프런트 데스크까지.",
+      "work.caption":"Morrow Studio (가상의 필라테스 스튜디오) · 전부 클릭해 볼 수 있습니다","work.cta":"전체 데모 열기",
+      "svc.eyebrow":"진행 방식","svc.h2":"함께 일하는 세 가지 방법.",
+      "svc.side":"범위가 정해지면 가격도 정해집니다. 시간당 청구로 뒤통수 맞을 일은 없습니다. 거의 모든 작업을 제가 직접 하니, 남는 마진은 조직도가 아니라 결과물로 갑니다.",
+      "svc.s1.eyebrow":"시그니처","svc.s1.note":"280만 원 · 고정가","svc.s1.title":"시그니처 웹 시스템","svc.s1.line":"자는 동안에도 팔리는 웹사이트.",
+      "svc.s1.f1":"포지셔닝, 카피, 사이트맵","svc.s1.f2":"템플릿이 아닌 맞춤 디자인","svc.s1.f3":"직접 고칠 수 있는 CMS와 블로그","svc.s1.f4":"속도, SEO, 분석 세팅","svc.s1.f5":"오픈 후 2주 수정 지원","svc.s1.meta":"2~3주 · 수정 1라운드",
+      "svc.s2.eyebrow":"가장 많이 선택","svc.s2.badge":"예약 + AI","svc.s2.note":"380만 원 · 고정가","svc.s2.title":"AI 워크플로우 · 예약 OS","svc.s2.line":"잠들지 않는 프런트 데스크.",
+      "svc.s2.f1":"예약, 예약금, 알림","svc.s2.f2":"분기형 인테이크와 온보딩","svc.s2.f3":"문의와 후속 응대를 AI가 처리","svc.s2.f4":"숫자가 진짜인 운영 대시보드","svc.s2.f5":"캘린더, 메일, Sheets, Notion 연동","svc.s2.meta":"4~6주 · 기존 스택 위에 구축",
+      "svc.s3.eyebrow":"지속 운영","svc.s3.price":"월 $1,200부터","svc.s3.note":"150만 원 / 월","svc.s3.title":"월간 리테이너","svc.s3.line":"오픈 후에도 계속 굴러가게.",
+      "svc.s3.f1":"월 20시간 디자인 · 개발","svc.s3.f2":"영업일 하루 안 회신","svc.s3.f3":"매달 전환율 · 속도 리뷰","svc.s3.f4":"새 페이지, 캠페인, 자동화","svc.s3.f5":"30일 전 통보로 해지","svc.s3.meta":"롤링 · 3개월부터",
+      "svc.fine":"착수금 50%, 오픈 시 50%. 범위가 바뀌면 만들기 전에 서면으로 먼저 합의합니다. 표시 가격은 달러 기준이며 원화는 참고 금액입니다.",
+      "proc.eyebrow":"프로세스","proc.h2":"네 단계, 여섯 주.",
+      "proc.side":"단계마다 대화는 한 번, 결정권자도 각자 한 명. 이번 주에 무엇을 만드는지, 오픈하면 어떻게 보일지 늘 알고 계십니다.",
+      "proc.p1.t":"진단","proc.p1.b":"60분 통화로 퍼널과 운영을 훑고, 범위와 견적을 문서로 정리합니다.","proc.p1.w":"1~3일",
+      "proc.p2.t":"설계","proc.p2.b":"와이어프레임에서 아트 디렉션까지. 옵션 잔뜩이 아닌, 완성도 높은 한 방향을 라이브로 검토합니다.","proc.p2.w":"1주차",
+      "proc.p3.t":"제작","proc.p3.b":"실서비스 코드, CMS, AI 워크플로우. 스테이징 링크는 매일 갱신됩니다.","proc.p3.w":"2~4주차",
+      "proc.p4.t":"오픈 · 인수","proc.p4.b":"도메인, 분석, 운영 교육 영상까지. 오픈 후 30일은 제가 책임집니다.","proc.p4.w":"5~6주차",
+      "ethos.eyebrow":"왜 한 사람인가",
+      "ethos.quote":"당신은 팀을 고용하는 게 아니라, <em>그 일을 직접 하는 사람</em>을 고용하는 겁니다.",
+      "ethos.p1t":"회의는 줄고, 결정은 빨라집니다","ethos.p1b":"디자인 하나를 승인하면 끝. 위원회도, 중간 보고도 없습니다.",
+      "ethos.p2t":"책임이 번역되지 않습니다","ethos.p2b":"설계한 사람이 직접 만들고, 문제가 생기면 그 사람이 답합니다.",
+      "ethos.p3t":"시니어의 결과, 스튜디오 가격","ethos.p3b":"주니어에게 넘기는 일도, 조직 유지비도 없습니다. 일한 값만 지불합니다.",
+      "ethos.seal":"일부러 한 사람인 스튜디오입니다. 디테일을 챙길 만큼 작고, 결과를 내놓을 만큼 단단합니다. 뉴욕 / 서울, 전 세계 원격.","ethos.cta":"같이 일하기",
+      "contact.eyebrow":"문의","contact.h2":"지금 비즈니스에서 막히는 지점을 알려주세요.",
+      "contact.side":"몇 줄이면 충분합니다. 영업일 기준 하루 안에 솔직하게 답장합니다. 제가 맞는 사람인지 아닌지까지 포함해서요.",
+      "contact.k1":"이메일","contact.k2":"거점","contact.v2":"뉴욕 · 서울 · 전 세계 원격","contact.k3":"다음 자리","contact.v3":"2026년 1월 · 프로젝트 2건",
+      "form.name":"이름","form.email":"이메일","form.company":"회사 (선택)","form.budget":"예산",
+      "form.b1":"$2,000 ~ $3,000","form.b2":"$3,000 ~ $6,000","form.b3":"월 리테이너","form.b4":"아직 모르겠어요",
+      "form.message":"무엇을 만들고 싶으신가요?","form.send":"문의 보내기","form.note":"메일 앱이 열립니다. 이 페이지에는 아무것도 저장되지 않습니다.",
+      "form.ph.name":"박 서연","form.ph.email":"seoyeon@company.com","form.ph.company":"모로우 스튜디오","form.ph.msg":"지금은 어떤 방식으로 운영하고 있고, 어디서 시간이 새는지 적어주세요.",
+      "form.err.name":"성함을 적어 주세요.","form.err.email":"이메일 주소를 다시 확인해 주세요.","form.err.msg":"프로젝트에 대해 한두 문장만 적어 주세요.",
+      "form.ok":"메일 앱을 엽니다. 열리지 않으면 hello@northfold.studio 로 보내주세요.",
+      "foot.line":"독립 웹 · AI 스튜디오. 실제보다 크게 보이고, 크게 작동해야 하는 작은 비즈니스를 위한 웹사이트·예약 시스템·업무 자동화.",
+      "foot.h1":"스튜디오","foot.h2":"연락","foot.demo":"라이브 데모","foot.built":"한 사람이 만들었습니다. 일부러요."
+    }
+  };
+
+  var langButtons = document.querySelectorAll('[data-lang]');
+  var current = 'en';
+
+  function applyLang(lang){
+    if(!I18N[lang]) lang = 'en';
+    current = lang;
+    var dict = I18N[lang];
+    document.documentElement.lang = (lang === 'kr' ? 'ko' : 'en');
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if(dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-html');
+      if(dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-placeholder');
+      if(dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    langButtons.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    try { localStorage.setItem('northfold-lang', lang); } catch(e){}
+  }
+
+  langButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      applyLang(btn.getAttribute('data-lang'));
+      closeMenu();
+    });
+  });
+
+  try {
+    var saved = localStorage.getItem('northfold-lang');
+    if(saved && I18N[saved]) applyLang(saved);
+  } catch(e){}
+
+  /* ---------------------------------------------------------
+     Header / mobile menu
+  --------------------------------------------------------- */
+  var header = document.getElementById('site-header');
+  function onScroll(){
+    if(window.scrollY > 12) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var burger = document.querySelector('.burger');
+  var menu = document.getElementById('mobile-menu');
+  function closeMenu(){
+    menu.classList.remove('open');
+    menu.setAttribute('aria-hidden','true');
+    burger.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  burger.addEventListener('click', function(){
+    var open = !menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+
+  /* ---------------------------------------------------------
+     Ticker — duplicate content for a seamless loop
+  --------------------------------------------------------- */
+  var track = document.getElementById('ticker-track');
+  if(track){ track.innerHTML = track.innerHTML + track.innerHTML; }
+
+  /* ---------------------------------------------------------
+     Reveal on scroll
+  --------------------------------------------------------- */
+  var revealed = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    revealed.forEach(function(el){ io.observe(el); });
+  } else {
+    revealed.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------------------------------------------------------
+     Screenshot in the showcase frame (if present), else fallback
+  --------------------------------------------------------- */
+  var img = document.getElementById('frame-img');
+  if(img){
+    img.addEventListener('load', function(){
+      var fb = document.querySelector('.frame-fallback');
+      if(fb) fb.style.display = 'none';
+    });
+    img.addEventListener('error', function(){ img.remove(); });
+    img.src = 'assets/studio-os.png';
+  }
+
+  /* ---------------------------------------------------------
+     Enquiry form → mailto (no backend, nothing stored)
+  --------------------------------------------------------- */
+  var form = document.getElementById('enquiry-form');
+  var status = document.getElementById('form-status');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var company = form.company.value.trim();
+      var budget = form.budget.value;
+      var message = form.message.value.trim();
+      var dict = I18N[current];
+      status.classList.remove('err');
+      status.textContent = '';
+
+      if(!name){ status.textContent = dict['form.err.name']; status.classList.add('err'); form.name.focus(); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ status.textContent = dict['form.err.email']; status.classList.add('err'); form.email.focus(); return; }
+      if(message.length < 8){ status.textContent = dict['form.err.msg']; status.classList.add('err'); form.message.focus(); return; }
+
+      var subject = 'Project enquiry — ' + (company || name);
+      var body = [
+        'Name: ' + name,
+        'Email: ' + email,
+        company ? 'Company: ' + company : '',
+        'Budget: ' + budget,
+        '',
+        message
+      ].filter(Boolean).join('\n');
+
+      var href = 'mailto:hello@northfold.studio?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      status.textContent = dict['form.ok'];
+      window.location.href = href;
+    });
+  }
+
+  /* year */
+  var y = document.getElementById('year');
+  if(y){ y.textContent = String(new Date().getFullYear()); }
+})();
+</script>
+</body>
+</html>

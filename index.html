@@ -303,6 +303,72 @@ html[lang="ko"] .feat-list p{font-weight:400}
 .frame-caption{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px; flex-wrap:wrap}
 .frame-caption span{font-size:.76rem; color:rgba(244,241,233,.5)}
 
+/* demo gallery ----------------------------------------------- */
+.demo-block{margin-top:clamp(52px,7vw,92px);padding-top:clamp(34px,4vw,52px);border-top:1px solid rgba(244,241,233,.16)}
+.demo-block .eyebrow{color:rgba(244,241,233,.62)}
+.demo-block .eyebrow::before{background:rgba(244,241,233,.3)}
+.demo-block h2{margin:18px 0 0;max-width:20em}
+.demo-block .side{margin-top:14px;max-width:40em}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,26px);margin-top:clamp(28px,3.4vw,40px)}
+.demo-card{display:flex;flex-direction:column;border:1px solid rgba(244,241,233,.16);border-radius:12px;overflow:hidden;background:#1B1B15;transition:border-color .5s var(--ease),transform .6s var(--ease)}
+.demo-card:hover{border-color:rgba(196,121,90,.55);transform:translateY(-3px)}
+.demo-shot{position:relative;aspect-ratio:16/9.4;overflow:hidden;border-bottom:1px solid rgba(244,241,233,.12)}
+.demo-body{padding:clamp(18px,2.2vw,26px);display:flex;flex-direction:column;gap:9px;flex:1}
+.demo-body .mono{color:var(--accent-soft)}
+.demo-body h3{font-family:var(--font-display);font-weight:400;font-size:1.55rem;letter-spacing:-.01em;color:var(--paper);margin:3px 0 0}
+html[lang="ko"] .demo-body h3{font-family:var(--font-sans);font-weight:600;font-size:1.24rem;letter-spacing:-.02em}
+.demo-body p{font-size:.87rem;color:rgba(244,241,233,.66);line-height:1.65;font-weight:300}
+html[lang="ko"] .demo-body p{font-weight:400}
+.demo-body .link{margin-top:auto;padding-top:16px;color:var(--paper);align-self:flex-start}
+
+/* miniature interface shots ---------------------------------- */
+.shot-inner{position:absolute;inset:0;padding:clamp(11px,1.7vw,18px);display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#FBFAF6,#F0ECE2)}
+.shot-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shot-brand{font-family:var(--font-mono);font-size:8px;letter-spacing:.2em;color:#14140F;text-transform:uppercase}
+.shot-pill{font-family:var(--font-mono);font-size:6.8px;letter-spacing:.1em;background:#14140F;color:#F4F1E9;padding:2px 5px;border-radius:2px;white-space:nowrap}
+.shot-h{font-family:var(--font-display);font-size:1.02rem;line-height:1.05;color:#14140F;letter-spacing:-.01em;margin-top:1px}
+.shot-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.shot-kpi{background:#fff;border:1px solid #E3DED0;border-radius:4px;padding:6px 7px;display:flex;flex-direction:column;gap:3px}
+.shot-kpi span{font-family:var(--font-mono);font-size:5.6px;letter-spacing:.07em;text-transform:uppercase;color:#7C7767}
+.shot-kpi b{font-family:var(--font-display);font-size:.82rem;color:#14140F;font-weight:400;line-height:1}
+.shot-kpi b em{font-style:normal;font-family:var(--font-mono);font-size:5.6px;color:#7C7767;margin-left:2px}
+.shot-kpi.accent b{color:#9C4A2B}
+.shot-list{display:flex;flex-direction:column;gap:4px}
+.shot-li{display:grid;grid-template-columns:26px 1fr auto auto;gap:7px;align-items:center;background:#fff;border:1px solid #E3DED0;border-radius:4px;padding:5px 7px}
+.shot-li .t{font-family:var(--font-mono);font-size:6.4px;color:#4E4B42}
+.shot-li .n{font-size:7.4px;color:#14140F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot-li .c{font-family:var(--font-mono);font-size:5.2px;letter-spacing:.06em;padding:1px 4px;border-radius:2px;background:#E6EDE2;color:#2F4A36;text-transform:uppercase;white-space:nowrap}
+.shot-li .c.pend{background:#F4E9D2;color:#7A5410}
+.shot-li .p{font-family:var(--font-mono);font-size:6.4px;color:#4E4B42}
+.shot-bars{display:flex;align-items:flex-end;gap:4px;height:32px;margin-top:auto}
+.shot-bars i{flex:1;background:#DCD6C6;border-radius:2px 2px 0 0}
+.shot-bars i.on{background:#14140F}
+.shot-days{display:flex;gap:4px}
+.shot-days i{flex:1;font-style:normal;font-family:var(--font-mono);font-size:6.4px;text-align:center;border:1px solid #E3DED0;border-radius:3px;padding:4px 0;color:#7C7767;background:#fff}
+.shot-days i.on{background:#14140F;border-color:#14140F;color:#F4F1E9}
+.shot-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.shot-slots i{font-style:normal;font-family:var(--font-mono);font-size:6.2px;text-align:center;border:1px solid #E3DED0;border-radius:3px;padding:5px 0;color:#4E4B42;background:#fff}
+.shot-slots i.on{background:#9C4A2B;border-color:#9C4A2B;color:#fff}
+.shot-slots i.off{color:#BDB8A8;border-style:dashed;text-decoration:line-through}
+.shot-ai{margin-top:auto;background:#F6F3EA;border:1px solid #E3DED0;border-radius:5px;padding:7px 8px}
+.shot-ai .lbl{font-family:var(--font-mono);font-size:5.8px;letter-spacing:.1em;text-transform:uppercase;color:#9C4A2B;display:block;margin-bottom:5px}
+.shot-ai .line{height:3px;border-radius:2px;background:#DCD6C6;margin-bottom:4px}
+.shot-ai .line.w80{width:80%}
+.shot-ai .line.w55{width:55%}
+.shot-flags{display:flex;gap:3px;margin:5px 0 5px;flex-wrap:wrap}
+.shot-flags i{font-style:normal;font-family:var(--font-mono);font-size:5.4px;padding:1px 4px;border-radius:2px;background:#F3DFD9;color:#8A3020;white-space:nowrap}
+.shot-meter{height:3px;background:#E3DED0;border-radius:2px;overflow:hidden}
+.shot-meter b{display:block;height:100%;background:#9C4A2B}
+.shot-money{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:7.4px;color:#4E4B42;border-bottom:1px dashed #E3DED0;padding:5px 0}
+.shot-money b{font-family:var(--font-mono);font-size:6.8px;color:#14140F;font-weight:400}
+.shot-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #14140F;margin-top:3px;padding-top:5px}
+.shot-total span{font-family:var(--font-mono);font-size:5.8px;letter-spacing:.08em;text-transform:uppercase;color:#7C7767}
+.shot-total b{font-family:var(--font-display);font-size:.98rem;color:#14140F;font-weight:400}
+.shot-track{height:4px;background:#E3DED0;border-radius:2px;margin-top:auto;position:relative;overflow:hidden}
+.shot-track b{position:absolute;inset:0 auto 0 0;background:#14140F}
+.shot-cap{display:flex;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:5.9px;letter-spacing:.07em;text-transform:uppercase;color:#7C7767;margin-top:6px}
+@media (max-width:820px){ .demo-grid{grid-template-columns:1fr} }
+
 /* services --------------------------------------------------- */
 .cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line)}
 .card{
@@ -538,7 +604,7 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
         <a class="device" href="demo-studio-os.html" aria-label="Open the Studio OS live demo">
           <div class="device-top">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="device-url">northfold.studio/demo</span>
+            <span class="device-url">northfold-studio.github.io/demo-studio-os</span>
           </div>
           <div class="device-screen">
             <div class="mock-head">
@@ -592,21 +658,84 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
           <a class="frame" href="demo-studio-os.html" aria-label="Open the full Studio OS demo">
             <div class="frame-bar">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="frame-url">northfold.studio/demo-studio-os</span>
+              <span class="frame-url">northfold-studio.github.io/demo-studio-os</span>
               <span class="dots" aria-hidden="true"><i></i></span>
             </div>
             <div class="frame-shot">
-              <div class="frame-fallback" aria-hidden="true">
-                <b>Studio OS</b>
-                <span class="mono" style="letter-spacing:.18em; color:#7A7566">Live interactive demo</span>
+              <div class="shot-inner" aria-hidden="true">
+                <div class="shot-top"><span class="shot-brand">Morrow · Operator</span><span class="shot-pill">LIVE DEMO</span></div>
+                <div class="shot-kpis">
+                  <div class="shot-kpi"><span>Sessions today</span><b>14<em>/18</em></b></div>
+                  <div class="shot-kpi"><span>Utilisation</span><b>78%</b></div>
+                  <div class="shot-kpi accent"><span>Booked · 7 days</span><b>$2,840</b></div>
+                  <div class="shot-kpi"><span>New clients</span><b>6</b></div>
+                </div>
+                <div class="shot-list">
+                  <div class="shot-li"><span class="t">07:00</span><span class="n">Lena Ortiz · Reformer</span><span class="c">Confirmed</span><span class="p">$45</span></div>
+                  <div class="shot-li"><span class="t">08:00</span><span class="n">Marcus Reed · Duet</span><span class="c pend">Pending</span><span class="p">$70</span></div>
+                  <div class="shot-li"><span class="t">10:00</span><span class="n">Priya Shah · Private</span><span class="c">Confirmed</span><span class="p">$120</span></div>
+                </div>
+                <div class="shot-bars"><i style="height:34%"></i><i style="height:58%"></i><i class="on" style="height:82%"></i><i style="height:46%"></i><i style="height:64%"></i><i style="height:38%"></i><i style="height:52%"></i></div>
               </div>
-              <img id="frame-img" alt="Studio OS demo — booking flow and operator dashboard" loading="lazy" />
             </div>
           </a>
           <div class="frame-caption">
             <span data-i18n="work.caption">Morrow Studio (fictional pilates studio) · everything is clickable</span>
             <a class="link" href="demo-studio-os.html" style="color:#F4F1E9"><span data-i18n="work.cta">Open full demo</span> <span aria-hidden="true">→</span></a>
           </div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <p class="eyebrow mono reveal"><span class="section-index">01</span> <span data-i18n="dem.eyebrow">More systems, all clickable</span></p>
+        <h2 class="display reveal" style="transition-delay:.05s" data-i18n="dem.h2">Two more builds, same standard.</h2>
+        <p class="side reveal" style="transition-delay:.1s" data-i18n="dem.side">Each demo is the real thing — no video, no slide. Change a booking or a scope and the screens behind it update.</p>
+
+        <div class="demo-grid">
+          <a class="demo-card reveal" href="demo-clinic-concierge.html" aria-label="Open the Clinic Concierge live demo">
+            <div class="demo-shot">
+              <div class="shot-inner" aria-hidden="true">
+                <div class="shot-top"><span class="shot-brand">HALDEN · Clinic</span><span class="shot-pill">DEMO 02</span></div>
+                <div class="shot-h">Book a visit</div>
+                <div class="shot-days"><i>Tue</i><i class="on">Wed</i><i>Thu</i><i>Fri</i><i>Sat</i></div>
+                <div class="shot-slots"><i>10:00</i><i class="on">11:30</i><i>13:30</i><i class="off">15:00</i></div>
+                <div class="shot-ai">
+                  <span class="lbl">AI intake summary</span>
+                  <div class="line w80"></div>
+                  <div class="line w55"></div>
+                  <div class="shot-flags"><i>Pregnant</i><i>On medication</i></div>
+                  <div class="shot-meter"><b style="width:68%"></b></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-body">
+              <span class="mono" data-i18n="dem.d2.kicker">Demo 02 · Clinic &amp; wellness</span>
+              <h3 data-i18n="dem.d2.title">Clinic Concierge</h3>
+              <p data-i18n="dem.d2.body">Booking, a pre-visit intake the AI summarises, automatic reminders and a no-show workflow — plus the recall list that brings patients back.</p>
+              <span class="link" data-i18n="dem.open">Open the demo →</span>
+            </div>
+          </a>
+
+          <a class="demo-card reveal" href="demo-quote-portal.html" style="transition-delay:.06s" aria-label="Open the Quote Portal live demo">
+            <div class="demo-shot">
+              <div class="shot-inner" aria-hidden="true">
+                <div class="shot-top"><span class="shot-brand">Northfold · Quote</span><span class="shot-pill">DEMO 03</span></div>
+                <div class="shot-h">Booking site &amp; AI front desk</div>
+                <div class="shot-money"><span>Design system &amp; pages</span><b>$1,600</b></div>
+                <div class="shot-money"><span>Website build</span><b>$2,400</b></div>
+                <div class="shot-money"><span>Booking &amp; payments</span><b>$1,200</b></div>
+                <div class="shot-total"><span>One-off</span><b>$6,256</b></div>
+                <div class="shot-track"><b style="width:34%"></b></div>
+                <div class="shot-cap"><span>6.5 weeks</span><span>launch 26 Jan</span></div>
+              </div>
+            </div>
+            <div class="demo-body">
+              <span class="mono" data-i18n="dem.d3.kicker">Demo 03 · B2B &amp; studios</span>
+              <h3 data-i18n="dem.d3.title">Quote Portal</h3>
+              <p data-i18n="dem.d3.body">Pick scope and options, watch the price, timeline and milestones recalculate, then preview the proposal and the invoice — and hand the client a portal.</p>
+              <span class="link" data-i18n="dem.open">Open the demo →</span>
+            </div>
+          </a>
         </div>
       </div>
     </div>
@@ -745,7 +874,7 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
           <h2 class="display reveal" style="transition-delay:.05s" data-i18n="contact.h2">Tell me what's slowing the business down.</h2>
           <p class="side reveal" style="transition-delay:.1s" data-i18n="contact.side">A few lines is enough. You'll get an honest reply within one business day — including whether I'm the right person for it.</p>
           <ul class="contact-meta reveal" style="transition-delay:.16s">
-            <li><span class="k" data-i18n="contact.k1">Email</span><a class="v" href="mailto:hello@northfold.studio">hello@northfold.studio</a></li>
+            <li><span class="k" data-i18n="contact.k1">Email</span><a class="v" href="mailto:yool7776@gmail.com">yool7776@gmail.com</a></li>
             <li><span class="k" data-i18n="contact.k2">Based in</span><span class="v" data-i18n="contact.v2">New York · Seoul · remote worldwide</span></li>
             <li><span class="k" data-i18n="contact.k3">Next opening</span><span class="v" data-i18n="contact.v3">January 2026 — two project slots</span></li>
           </ul>
@@ -791,13 +920,15 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
           <li><a href="#work" data-i18n="nav.work">Work</a></li>
           <li><a href="#services" data-i18n="nav.services">Services</a></li>
           <li><a href="#process" data-i18n="nav.process">Process</a></li>
-          <li><a href="demo-studio-os.html" data-i18n="foot.demo">Live demo</a></li>
+          <li><a href="demo-studio-os.html" data-i18n="foot.demo">Studio OS demo</a></li>
+          <li><a href="demo-clinic-concierge.html" data-i18n="foot.demo2">Clinic demo</a></li>
+          <li><a href="demo-quote-portal.html" data-i18n="foot.demo3">Quote portal</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4 data-i18n="foot.h2">Contact</h4>
         <ul>
-          <li><a href="mailto:hello@northfold.studio">hello@northfold.studio</a></li>
+          <li><a href="mailto:yool7776@gmail.com">yool7776@gmail.com</a></li>
           <li><a href="#contact" data-i18n="nav.cta">Start a project</a></li>
         </ul>
       </div>
@@ -833,6 +964,13 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
       "work.f3t":"Automatic quotes","work.f3b":"Packages, intro offers and deposits calculated before checkout.",
       "work.f4t":"Operator dashboard","work.f4b":"Occupancy, revenue and follow-ups on one screen, with an AI front desk.",
       "work.caption":"Morrow Studio (fictional pilates studio) · everything is clickable","work.cta":"Open full demo",
+      "dem.eyebrow":"More systems, all clickable","dem.h2":"Two more builds, same standard.",
+      "dem.side":"Each demo is the real thing — no video, no slide. Change a booking or a scope and the screens behind it update.",
+      "dem.d2.kicker":"Demo 02 · Clinic & wellness","dem.d2.title":"Clinic Concierge",
+      "dem.d2.body":"Booking, a pre-visit intake the AI summarises, automatic reminders and a no-show workflow — plus the recall list that brings patients back.",
+      "dem.d3.kicker":"Demo 03 · B2B & studios","dem.d3.title":"Quote Portal",
+      "dem.d3.body":"Pick scope and options, watch the price, timeline and milestones recalculate, then preview the proposal and the invoice — and hand the client a portal.",
+      "dem.open":"Open the demo →",
       "svc.eyebrow":"Engagements","svc.h2":"Three ways to work together.",
       "svc.side":"Fixed scope, fixed price, no hourly surprises. Almost everything is built by me — so the margin goes into the work, not into an org chart.",
       "svc.s1.eyebrow":"Signature","svc.s1.note":"₩2.8M · fixed","svc.s1.title":"Signature Web System","svc.s1.line":"A site that sells while you sleep.",
@@ -862,9 +1000,9 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
       "form.message":"What are you trying to build?","form.send":"Send enquiry","form.note":"Opens your mail app. Nothing is stored on this site.",
       "form.ph.name":"Jane Park","form.ph.email":"jane@company.com","form.ph.company":"Morrow Studio","form.ph.msg":"How the studio runs today, and where the hours disappear.",
       "form.err.name":"Please add your name.","form.err.email":"That email doesn't look right.","form.err.msg":"A sentence or two about the project, please.",
-      "form.ok":"Opening your mail app — if nothing happens, write to hello@northfold.studio.",
+      "form.ok":"Opening your mail app — if nothing happens, write to yool7776@gmail.com.",
       "foot.line":"Independent web & AI studio. Websites, booking systems and workflows for small businesses that need to look — and work — bigger than they are.",
-      "foot.h1":"Studio","foot.h2":"Contact","foot.demo":"Live demo","foot.built":"Built by one person, on purpose."
+      "foot.h1":"Studio","foot.h2":"Contact","foot.demo":"Studio OS demo","foot.demo2":"Clinic demo","foot.demo3":"Quote portal","foot.built":"Built by one person, on purpose."
     },
     kr: {
       "nav.work":"작업","nav.services":"서비스","nav.process":"프로세스","nav.contact":"문의","nav.cta":"프로젝트 문의",
@@ -882,6 +1020,13 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
       "work.f3t":"자동 견적","work.f3b":"패키지, 첫 방문 할인, 예약금까지 결제 전에 계산됩니다.",
       "work.f4t":"운영 대시보드","work.f4b":"가동률과 매출, 후속 응대를 한 화면에서. AI 프런트 데스크까지.",
       "work.caption":"Morrow Studio (가상의 필라테스 스튜디오) · 전부 클릭해 볼 수 있습니다","work.cta":"전체 데모 열기",
+      "dem.eyebrow":"더 많은 시스템, 전부 클릭 가능","dem.h2":"같은 기준으로 만든 두 번째·세 번째 빌드.",
+      "dem.side":"영상도, 발표 자료도 아닙니다. 예약 하나, 범위 하나를 바꾸면 뒤 화면들이 그대로 따라 움직입니다.",
+      "dem.d2.kicker":"데모 02 · 클리닉·웰니스","dem.d2.title":"클리닉 컨시어지",
+      "dem.d2.body":"예약, AI가 요약하는 사전 문진, 자동 알림과 노쇼 대응까지. 다시 올 때가 된 환자를 찾아내는 리콜 목록도 함께.",
+      "dem.d3.kicker":"데모 03 · B2B·스튜디오","dem.d3.title":"견적 포털",
+      "dem.d3.body":"범위와 옵션을 고르면 금액·일정·마일스톤이 즉시 다시 계산되고, 제안서와 인보이스로 바로 넘어갑니다. 고객에게는 포털을 넘겨줍니다.",
+      "dem.open":"데모 열기 →",
       "svc.eyebrow":"진행 방식","svc.h2":"함께 일하는 세 가지 방법.",
       "svc.side":"범위가 정해지면 가격도 정해집니다. 시간당 청구로 뒤통수 맞을 일은 없습니다. 거의 모든 작업을 제가 직접 하니, 남는 마진은 조직도가 아니라 결과물로 갑니다.",
       "svc.s1.eyebrow":"시그니처","svc.s1.note":"280만 원 · 고정가","svc.s1.title":"시그니처 웹 시스템","svc.s1.line":"자는 동안에도 팔리는 웹사이트.",
@@ -911,9 +1056,9 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
       "form.message":"무엇을 만들고 싶으신가요?","form.send":"문의 보내기","form.note":"메일 앱이 열립니다. 이 페이지에는 아무것도 저장되지 않습니다.",
       "form.ph.name":"박 서연","form.ph.email":"seoyeon@company.com","form.ph.company":"모로우 스튜디오","form.ph.msg":"지금은 어떤 방식으로 운영하고 있고, 어디서 시간이 새는지 적어주세요.",
       "form.err.name":"성함을 적어 주세요.","form.err.email":"이메일 주소를 다시 확인해 주세요.","form.err.msg":"프로젝트에 대해 한두 문장만 적어 주세요.",
-      "form.ok":"메일 앱을 엽니다. 열리지 않으면 hello@northfold.studio 로 보내주세요.",
+      "form.ok":"메일 앱을 엽니다. 열리지 않으면 yool7776@gmail.com 로 보내주세요.",
       "foot.line":"독립 웹 · AI 스튜디오. 실제보다 크게 보이고, 크게 작동해야 하는 작은 비즈니스를 위한 웹사이트·예약 시스템·업무 자동화.",
-      "foot.h1":"스튜디오","foot.h2":"연락","foot.demo":"라이브 데모","foot.built":"한 사람이 만들었습니다. 일부러요."
+      "foot.h1":"스튜디오","foot.h2":"연락","foot.demo":"Studio OS 데모","foot.demo2":"클리닉 데모","foot.demo3":"견적 포털","foot.built":"한 사람이 만들었습니다. 일부러요."
     }
   };
 
@@ -1007,19 +1152,6 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
   }
 
   /* ---------------------------------------------------------
-     Screenshot in the showcase frame (if present), else fallback
-  --------------------------------------------------------- */
-  var img = document.getElementById('frame-img');
-  if(img){
-    img.addEventListener('load', function(){
-      var fb = document.querySelector('.frame-fallback');
-      if(fb) fb.style.display = 'none';
-    });
-    img.addEventListener('error', function(){ img.remove(); });
-    img.src = 'assets/studio-os.png';
-  }
-
-  /* ---------------------------------------------------------
      Enquiry form → mailto (no backend, nothing stored)
   --------------------------------------------------------- */
   var form = document.getElementById('enquiry-form');
@@ -1050,7 +1182,7 @@ html[lang="ko"] .foot-col h4{font-family:var(--font-sans); font-weight:600; font
         message
       ].filter(Boolean).join('\n');
 
-      var href = 'mailto:hello@northfold.studio?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var href = 'mailto:yool7776@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       status.textContent = dict['form.ok'];
       window.location.href = href;
     });
